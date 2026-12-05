@@ -126,7 +126,7 @@ public class CenturionMod implements
     private static final String ENERGY_ORB_DEFAULT_GRAY_PORTRAIT = "centurionResources/images/1024/card_default_gray_orb.png";
     
     // Character assets
-    private static final String CENTURION_BUTTON = "centurionResources/images/charSelect/DefaultCharacterButton.png";
+    private static final String CENTURION_BUTTON = "centurionResources/images/charSelect/CenturionCharacterButton.png";
     private static final String CENTURION_PORTRAIT = "centurionResources/images/charSelect/DefaultCharacterPortraitBG.png";
     public static final String CENTURION_SHOULDER_1 = "centurionResources/images/char/centurion/shoulder.png";
     public static final String CENTURION_SHOULDER_2 = "centurionResources/images/char/centurion/shoulder2.png";
@@ -136,8 +136,8 @@ public class CenturionMod implements
     public static final String BADGE_IMAGE = "centurionResources/images/Badge.png";
     
     // Atlas and JSON files for the Animations
-    public static final String CENTURION_SKELETON_ATLAS = "centurionResources/images/char/centurion/skeleton.atlas";
-    public static final String CENTURION_SKELETON_JSON = "centurionResources/images/char/centurion/skeleton.json";
+    public static final String CENTURION_SKELETON_ATLAS = "images/monsters/theCity/tank/skeleton.atlas"; // base-game Centurion, loaded from desktop-1.0.jar
+    public static final String CENTURION_SKELETON_JSON = "images/monsters/theCity/tank/skeleton.json";
 
     public static DiscoveryCardScreen discoveryCardScreen;
 
@@ -381,7 +381,6 @@ public class CenturionMod implements
         BaseMod.addRelicToCustomPool(new IronHelmRelic(), Centurion.Enums.COLOR_GRAY);
         BaseMod.addRelicToCustomPool(new StrengthUpRelic(-1), Centurion.Enums.COLOR_GRAY);
         //BaseMod.addRelicToCustomPool(new BottledPlaceholderRelic(), Centurion.Enums.COLOR_GRAY);
-        BaseMod.addRelicToCustomPool(new DefaultClickableRelic(), Centurion.Enums.COLOR_GRAY);
         
         // This adds a relic to the Shared pool. Every character can find this relic.
         // BaseMod.addRelic(new IronHelmRelic(), RelicType.SHARED);

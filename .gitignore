@@ -5,6 +5,9 @@
 out/
 *.iml
 
+# Visual Studio
+.vs/
+
 # Eclipse
 .classpath
 .project

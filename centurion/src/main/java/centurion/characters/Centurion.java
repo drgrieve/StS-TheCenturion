@@ -1,7 +1,10 @@
 package centurion.characters;
 
 import basemod.abstracts.CustomPlayer;
-import basemod.animations.SpriterAnimation;
+import basemod.animations.SpineAnimation;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.megacrit.cardcrawl.cards.DamageInfo;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import centurion.cards.attack.Strike_Centurion;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -28,7 +31,6 @@ import centurion.cards.skill.*;
 import centurion.cards.twohanded.*;
 import centurion.cards.dualwield.*;
 import centurion.cards.swordshield.*;
-import centurion.relics.DefaultClickableRelic;
 import centurion.relics.IronHelmRelic;
 
 import java.util.ArrayList;
@@ -106,8 +108,9 @@ public class Centurion extends CustomPlayer {
     public Centurion(String name, PlayerClass setClass) {
         super(name, setClass, orbTextures,
                 "centurionResources/images/char/centurion/orb/vfx.png", null,
-                new SpriterAnimation(
-                        "centurionResources/images/char/centurion/Spriter/theDefaultAnimation.scml"));
+                // SpineAnimation (type NONE) makes CustomPlayer fall through to AbstractPlayer.renderPlayerImage,
+                // which draws the Spine skeleton loaded below. A SpriterAnimation here would be drawn instead of it.
+                new SpineAnimation(CENTURION_SKELETON_ATLAS, CENTURION_SKELETON_JSON, 1.0f));
 
 
         // =============== TEXTURES, ENERGY, LOADOUT =================  
@@ -128,6 +131,8 @@ public class Centurion extends CustomPlayer {
                 CENTURION_SKELETON_ATLAS,
                 CENTURION_SKELETON_JSON,
                 1.0f);
+        stateData.setMix("Hit", "Idle", 0.2f);
+        stateData.setMix("Attack", "Idle", 0.2f);
         AnimationState.TrackEntry e = state.setAnimation(0, "Idle", true);
         e.setTime(e.getEndTime() * MathUtils.random());
 
@@ -144,6 +149,34 @@ public class Centurion extends CustomPlayer {
     }
 
     // =============== /CHARACTER CLASS END/ =================
+
+    // The Centurion skeleton is monster art, drawn facing left. Invert the flip only while drawing so the
+    // player faces right, and so fights that turn the player around (Spire Shield/Spear) still work.
+    @Override
+    public void renderPlayerImage(SpriteBatch sb) {
+        flipHorizontal = !flipHorizontal;
+        super.renderPlayerImage(sb);
+        flipHorizontal = !flipHorizontal;
+    }
+
+    // Same reaction as the monster version: play "Hit" when struck by something other than thorns.
+    @Override
+    public void damage(DamageInfo info) {
+        super.damage(info);
+        if (info.owner != null && info.type != DamageInfo.DamageType.THORNS && info.output > 0) {
+            state.setAnimation(0, "Hit", false);
+            state.addAnimation(0, "Idle", true, 0.0F);
+        }
+    }
+
+    @Override
+    public void useCard(AbstractCard c, AbstractMonster monster, int energyOnUse) {
+        if (c.type == AbstractCard.CardType.ATTACK) {
+            state.setAnimation(0, "Attack", false);
+            state.addAnimation(0, "Idle", true, 0.0F);
+        }
+        super.useCard(c, monster, energyOnUse);
+    }
 
     // Starting description and loadout
     @Override
@@ -181,10 +214,8 @@ public class Centurion extends CustomPlayer {
         ArrayList<String> retVal = new ArrayList<>();
 
         retVal.add(IronHelmRelic.ID);
-        retVal.add(DefaultClickableRelic.ID);
 
         UnlockTracker.markRelicAsSeen(IronHelmRelic.ID);
-        UnlockTracker.markRelicAsSeen(DefaultClickableRelic.ID);
 
         return retVal;
     }
