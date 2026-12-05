@@ -46,6 +46,7 @@ public class Quicksilver extends AbstractDynamicCard {
         this.baseMagicNumber = MAGIC_NUMBER;
         this.magicNumber = MAGIC_NUMBER;
         AlwaysRetainField.alwaysRetain.set(this, true);
+        this.cardsToPreview = new Dazed();
     }
 
     // Actions the card should do.

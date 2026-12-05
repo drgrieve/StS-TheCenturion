@@ -46,6 +46,7 @@ public class ExecuteAction extends AbstractGameAction {
                 while(cards.hasNext()) {
                     c = (AbstractCard)cards.next();
                     if (c.uuid.equals(this.uuid)) {
+                        c.misc += this.increaseAmount; // misc is written to the save file
                         c.baseMagicNumber += this.increaseAmount;
                         break;
                     }
@@ -54,6 +55,7 @@ public class ExecuteAction extends AbstractGameAction {
                 cards = GetAllInBattleInstances.get(this.uuid).iterator();
                 while(cards.hasNext()) {
                     c = (AbstractCard)cards.next();
+                    c.misc += this.increaseAmount;
                     c.baseMagicNumber += this.increaseAmount;
                 }
             }

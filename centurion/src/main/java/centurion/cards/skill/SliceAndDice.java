@@ -1,6 +1,7 @@
 package centurion.cards.skill;
 
 import centurion.cards.AbstractDynamicCard;
+import basemod.patches.com.megacrit.cardcrawl.cards.AbstractCard.MultiCardPreview;
 import centurion.cards.token.Dice;
 import centurion.cards.token.Doom;
 import centurion.cards.token.Gloom;
@@ -30,6 +31,8 @@ public class SliceAndDice extends AbstractDynamicCard {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         this.setSecondaryValues();
         this.exhaust = true;
+        // true = side by side; stacked vertically the second preview runs off the bottom of the screen in hand
+        MultiCardPreview.add(this, true, new Slice(), new Dice());
     }
 
     @Override
@@ -44,6 +47,7 @@ public class SliceAndDice extends AbstractDynamicCard {
 
     @Override
     public void upgrade() {
+        if (!this.upgraded) MultiCardPreview.multiCardPreview.get(this).forEach(AbstractCard::upgrade);
         this.defaultUpgrade();
     }
 

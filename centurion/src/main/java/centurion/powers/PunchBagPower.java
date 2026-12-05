@@ -3,7 +3,7 @@ package centurion.powers;
 import centurion.actions.ChooseCardsAction;
 import centurion.cards.CardHasTag;
 import centurion.cards.UltimateStrike;
-import centurion.cards.quest.BeatDown;
+import centurion.cards.quest.PunchBag;
 import centurion.cards.skill.Shield;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -38,6 +38,7 @@ public class PunchBagPower extends AbstractDefaultPower {
             this.amount-=info.base;
 
             if (this.amount <= 0) {
+                this.amount = 0;
                 AbstractDungeon.actionManager.addToBottom(new ChooseCardsAction(
                     AbstractDungeon.player.masterDeck,
                     new CardHasTag(AbstractCard.CardTags.STRIKE),
@@ -45,7 +46,7 @@ public class PunchBagPower extends AbstractDefaultPower {
                     new MyCallback(this)
                 ));
             }
-            adjustMasterQuestCard(BeatDown.ID, this.amount);
+            adjustMasterQuestCard(PunchBag.ID, this.amount);
         }
     }
 

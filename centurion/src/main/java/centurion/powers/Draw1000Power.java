@@ -26,9 +26,10 @@ public class Draw1000Power extends AbstractDefaultPower {
     }
 
     public void onCardDraw(AbstractCard card) {
+        if (this.amount <= 0) return; // already completed, waiting to be removed
         this.flashWithoutSound();
         this.amount--;
-        if (this.amount == 0) {
+        if (this.amount <= 0) {
             AbstractCard reward = new Burst();
             reward.upgrade();
             if (AbstractDungeon.player.hand.size() < BaseMod.MAX_HAND_SIZE) {

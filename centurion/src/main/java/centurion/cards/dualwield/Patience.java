@@ -49,6 +49,7 @@ public class Patience extends AbstractDynamicCard {
         this.timesUpgraded = upgrades;
         this.baseMagicNumber = 1;
         this.magicNumber = timesUpgraded + 1;
+        this.cardsToPreview = new UltimateStrike();
     }
 
     // Actions the card should do.

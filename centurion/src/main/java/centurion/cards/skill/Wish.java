@@ -44,7 +44,7 @@ public class Wish extends AbstractDynamicCard {
     }
 
     public void upgrade() {
-        if (!this.upgraded) upgradeName();
+        this.defaultUpgrade(); // renames and switches to UPGRADE_DESCRIPTION ("...cost upgraded card...")
     }
 
     @Override

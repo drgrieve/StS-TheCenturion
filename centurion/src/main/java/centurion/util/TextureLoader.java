@@ -1,5 +1,6 @@
 package centurion.util;
 
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.utils.GdxRuntimeException;
@@ -23,16 +24,31 @@ public class TextureLoader {
      *                      Example: "theDefaultResources/images/ui/missing_texture.png"
      * @return <b>com.badlogic.gdx.graphics.Texture</b> - The texture from the path provided
      */
+    private static final String MISSING_TEXTURE = "centurionResources/images/ui/missing_texture.png";
+
     public static Texture getTexture(final String textureString) {
         if (textures.get(textureString) == null) {
             try {
                 loadTexture(textureString);
             } catch (GdxRuntimeException e) {
-                logger.error("Could not find texture: " + textureString);
-                return getTexture("centurionResources/images/ui/missing_texture.png");
+                logger.error("Could not find texture: " + textureString + " (" + e.getMessage() + ")");
+                // Cache the fallback under this path so we don't retry (and log) every frame.
+                Texture fallback = textureString.equals(MISSING_TEXTURE) ? blankTexture() : getTexture(MISSING_TEXTURE);
+                textures.put(textureString, fallback);
             }
         }
         return textures.get(textureString);
+    }
+
+    // Last resort when even missing_texture.png can't be read (e.g. the mod jar was replaced while the game runs).
+    // Previously this case recursed forever.
+    private static Texture blankTexture() {
+        Pixmap pixmap = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        pixmap.setColor(1f, 0f, 1f, 1f);
+        pixmap.fill();
+        Texture texture = new Texture(pixmap);
+        pixmap.dispose();
+        return texture;
     }
 
     /**

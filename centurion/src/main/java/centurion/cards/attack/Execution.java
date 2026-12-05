@@ -52,6 +52,14 @@ public class Execution extends AbstractHeavyCard {
         this.defaultUpgrade();
     }
 
+    // Called by BaseMod after a saved card's misc value is restored. misc holds the Heavy gained from kills.
+    @Override
+    public void onLoadedMisc() {
+        this.baseMagicNumber = HEAVY + this.misc;
+        this.magicNumber = this.baseMagicNumber;
+        this.initializeDescription();
+    }
+
     @Override
     public AbstractCard makeCopy()
     {

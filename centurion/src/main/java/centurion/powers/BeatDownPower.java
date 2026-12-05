@@ -35,6 +35,7 @@ public class BeatDownPower extends AbstractDefaultPower {
             this.amount-=info.base;
 
             if (this.amount <= 0) {
+                this.amount = 0;
                 AbstractDungeon.actionManager.addToBottom(new ChooseCardsAction(
                     AbstractDungeon.player.masterDeck,
                     new CardHasTag(AbstractCard.CardTags.STRIKE),

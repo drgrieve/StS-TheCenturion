@@ -65,7 +65,7 @@ public class BladeStorm extends AbstractDynamicCard {
     }
 
     public void upgrade() {
-        if (!this.upgraded) upgradeName();
+        this.defaultUpgrade(); // renames and switches to UPGRADE_DESCRIPTION ("...X+1 times")
     }
 
     private String getDescription() {

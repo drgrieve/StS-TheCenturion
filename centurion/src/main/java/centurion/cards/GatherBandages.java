@@ -39,6 +39,7 @@ public class GatherBandages extends AbstractDynamicCard {
         this.tags.add(CardTags.HEALING);
         this.baseMagicNumber = MAGIC_NUMBER;
         this.magicNumber = MAGIC_NUMBER;
+        this.cardsToPreview = new BandageUp();
     }
 
     // Actions the card should do.

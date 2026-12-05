@@ -56,6 +56,10 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
         }
 
         experienceToGainThisFight = getXPForEnemyType(enemyType);
+        // Event fights (e.g. Colosseum) happen in an event room, so also check the monsters themselves.
+        for (AbstractMonster m : AbstractDungeon.getMonsters().monsters) {
+            experienceToGainThisFight = Math.max(experienceToGainThisFight, getXPForEnemyType(m.type));
+        }
         if (experienceToGainThisFight + counter >= 10) {
             flash();
             AbstractDungeon.actionManager.addToTop(new RelicAboveCreatureAction(AbstractDungeon.player, this));
@@ -89,6 +93,8 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
             AbstractDungeon.getCurrRoom().rewards.add(0, defaultAward);
 
             RewardItem newRankAward = new RewardItem();
+            // new RewardItem() rolls a normal card reward; start empty so ranks with no reward add nothing.
+            newRankAward.cards.clear();
             if (this.currentRank == 1) {
                 newRankAward.text = DESCRIPTIONS[2];
                 addCardsToReward(newRankAward, new TwoHandedStance(), new DualWieldStance(), new SwordShieldStance());
@@ -108,7 +114,10 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
                 AddThreeQuestsForStance(newRankAward, stance);
             }
 
-            AbstractDungeon.getCurrRoom().rewards.add(0, newRankAward);
+            // Ranks 7 and 10+ have no reward yet (and rank 2/5/8 has none with no stance).
+            if (!newRankAward.cards.isEmpty()) {
+                AbstractDungeon.getCurrRoom().rewards.add(0, newRankAward);
+            }
             updateTips();
         }
     }

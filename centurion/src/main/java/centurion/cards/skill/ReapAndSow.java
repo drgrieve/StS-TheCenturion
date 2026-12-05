@@ -1,6 +1,7 @@
 package centurion.cards.skill;
 
 import centurion.cards.AbstractDynamicCard;
+import basemod.patches.com.megacrit.cardcrawl.cards.AbstractCard.MultiCardPreview;
 import centurion.cards.attack.Reap;
 import centurion.characters.Centurion;
 import com.megacrit.cardcrawl.actions.common.MakeTempCardInHandAction;
@@ -27,6 +28,8 @@ public class ReapAndSow extends AbstractDynamicCard {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         this.setSecondaryValues();
         this.exhaust = true;
+        // true = side by side; stacked vertically the second preview runs off the bottom of the screen in hand
+        MultiCardPreview.add(this, true, new Reap(), new Sow());
     }
 
     @Override
@@ -41,6 +44,7 @@ public class ReapAndSow extends AbstractDynamicCard {
 
     @Override
     public void upgrade() {
+        if (!this.upgraded) MultiCardPreview.multiCardPreview.get(this).forEach(AbstractCard::upgrade);
         this.defaultUpgrade();
     }
 

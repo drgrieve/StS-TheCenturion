@@ -67,7 +67,9 @@ public abstract class AbstractDefaultPower extends AbstractPower {
 
     protected void adjustMasterQuestCard(String id, int amount) {
         AbstractCard c = AbstractDungeon.player.masterDeck.findCardById(id);
-        if (amount == 0) {
+        if (c == null) return; // already removed (or never in the deck)
+        // Quests count down by damage, so the count can overshoot below 0.
+        if (amount <= 0) {
             AbstractDungeon.effectList.add(new PurgeCardEffect(c));
             AbstractDungeon.player.masterDeck.removeCard(c);
         } else {

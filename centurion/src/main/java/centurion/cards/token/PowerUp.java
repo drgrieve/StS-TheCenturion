@@ -10,6 +10,7 @@ import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.core.Settings;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.helpers.GetAllInBattleInstances;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.vfx.UpgradeShineEffect;
@@ -46,7 +47,8 @@ public class PowerUp extends AbstractDynamicCard {
         Iterator<AbstractCard> iterator = p.masterDeck.group.iterator();
         while(iterator.hasNext()) {
             AbstractCard c = (AbstractCard)iterator.next();
-            if (!c.upgraded) cards.addToTop(c);
+            // canUpgrade() also covers cards that upgrade more than once; skip this Power Up itself
+            if (c.canUpgrade() && !c.uuid.equals(this.uuid)) cards.addToTop(c);
         }
         if (!cards.isEmpty()) {
             AbstractCard c;
@@ -60,6 +62,12 @@ public class PowerUp extends AbstractDynamicCard {
                 c = cards.getRandomCard(false);
             }
             c.upgrade();
+            // Also upgrade this combat's copies (hand, draw, discard), which share the master card's uuid.
+            for (AbstractCard inBattle : GetAllInBattleInstances.get(c.uuid)) {
+                if (!inBattle.canUpgrade()) continue; // already upgraded this combat (e.g. Armaments)
+                inBattle.upgrade();
+                inBattle.applyPowers();
+            }
 
             AbstractDungeon.effectsQueue.add(new UpgradeShineEffect((float) Settings.WIDTH / 2.0F, (float)Settings.HEIGHT / 2.0F));
             AbstractDungeon.player.bottledCardUpgradeCheck(c);

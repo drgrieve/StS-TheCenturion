@@ -21,9 +21,11 @@ public class BloodDrivePower extends AbstractDefaultPower {
     }
 
     public void onBleed(int damageAmount) {
+        if (this.amount <= 0) return; // already completed, waiting to be removed
         this.flashWithoutSound();
         this.amount-=damageAmount;
-        if (this.amount == 0) {
+        if (this.amount <= 0) {
+            this.amount = 0;
             CardGroup pool = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
             CardGroup stance = ((Centurion)AbstractDungeon.player).getStanceCardPool();
             pool.group.addAll(stance.group);

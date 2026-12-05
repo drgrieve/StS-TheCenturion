@@ -1,0 +1,155 @@
+# The Centurion — TODO
+
+Paths below are relative to `centurion/src/main/resources/centurionResources/images/`.
+
+## Art: placeholders still in use
+
+### Cards on the template's generic art (28)
+
+These cards point at one of the template's four shared images instead of their own art.
+To give a card real art: add `<type>s/<CardName>.png` (250×190) and `<type>s/<CardName>_p.png` (500×380),
+then change the card's `IMG` line to
+`makeCardPath(makeImageName(TYPE, <CardName>.class.getSimpleName()))`.
+
+To make both sizes, use the art tool in the Dropbox `Documents/StS-Centurion` folder:
+1. Put a 500×380 source PNG named `<CardName>.png` in its `cards/` folder.
+2. Run `run.bat`.
+3. Take `images/<Type>s/<CardName>.png` and `_p.png` for the right card type.
+
+The tool renders every type, so ignore the others. The source art for all 28 cards below still has to be found.
+The folder has no source images for them.
+
+**Template `Skill.png` (the red flower picture)**
+
+- [ ] Blood Spirit — `cards/BloodSpirit.java`
+- [ ] Deep Cut — `cards/DeepCut.java`
+- [ ] Defensive Whirlwind — `cards/DefensiveWhirlwind.java`
+- [ ] Gather Bandages — `cards/GatherBandages.java`
+- [ ] Rank Up — `cards/RankUp.java`
+- [ ] Patience — `cards/dualwield/Patience.java`
+- [ ] Quicksilver — `cards/dualwield/Quicksilver.java`
+- [ ] Dexterity Up — `cards/swordshield/DexterityUp.java`
+- [ ] Strength Up — `cards/twohanded/StrengthUp.java`
+
+**Template `Strike_Centurion.png` (blue dagger)**
+
+- [ ] Bleed Out — `cards/BleedOut.java`
+- [ ] Blurred Blade — `cards/BlurredBlade.java`
+- [ ] Reconnaissance — `cards/Reconnaissance.java`
+- [ ] Strategic Cut — `cards/StrategicCut.java`
+- [ ] Trusty Axe — `cards/TrustyAxe.java`
+- [ ] Ultimate Strike — `cards/UltimateStrike.java`
+- [ ] Jab — `cards/attack/Jab.java`
+- [ ] Feint — `cards/dualwield/Feint.java`
+- [ ] Murder All The Things — `cards/dualwield/MurderAllTheThings.java`
+- [ ] Slash and Parry — `cards/dualwield/SlashAndParry.java`
+- [ ] Dagger (Power) — `cards/dualwield/Dagger.java`
+- [ ] Sword (Power) — `cards/dualwield/Sword.java`
+
+**Template `Defend.png` (shield)**
+
+- [ ] Counter Offensive — `cards/CounterOffensive.java`
+- [ ] Defiance — `cards/Defiance.java`
+- [ ] Prepared — `cards/Prepared.java`
+- [ ] Caution — `cards/dualwield/Caution.java`
+
+**Template `Power.png` (the red flower picture again)**
+
+- [ ] Diamond Edged Blade — `cards/DiamondEdgedBlade.java`
+
+**Own file, but it's a byte-for-byte copy of the template art**
+
+- [ ] Strike (starter) — `cards/attacks/Strike_Centurion.png` = template Strike
+- [ ] Shield (starter) — `cards/skills/Shield.png` = template Defend
+
+### Cards sharing art (check whether that's intended)
+
+- [ ] Heavy Blow and Stagger — identical image file
+- [ ] Draw 1000 and Power Up — look the same
+- [ ] Doom, Gloom, Gloom and Doom, Focus — all use the slime art (fine for the tokens, maybe not Focus)
+
+### Power icons missing (show the "missing texture" icon in combat)
+
+Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×36).
+
+- [ ] Blood Drive — both missing
+- [ ] Blood Rush — `BloodRush.png` missing (small exists)
+- [ ] Dagger — both missing
+- [ ] Defensive Whirlwind — both missing
+- [ ] Punch Bag — both missing
+- [ ] Razor Gain — both missing
+- [ ] Thorns Up — `ThornsUp.png` missing (small exists)
+- [ ] Whirling Blade — both missing
+
+### Character and UI
+
+- [ ] Character select background — `charSelect/DefaultCharacterPortraitBG.png` (template "?"), 1920×1200
+- [ ] Campfire poses — `char/centurion/shoulder.png`, `shoulder2.png` (template character)
+- [ ] Corpse — `char/centurion/corpse.png` (template character)
+- [ ] Energy orb — `char/centurion/orb/layer*.png`, `vfx.png` (template grey orb)
+- [ ] Card backgrounds — `512/bg_{attack,skill,power}_default_gray.png` and `1024/` versions (template grey)
+- [ ] Card energy orbs — `512/card_default_gray_orb.png`, `512/card_small_orb.png`, `1024/card_default_gray_orb.png`
+- [ ] Mod badge — `Badge.png` (template "D")
+
+### Events
+
+- [ ] Identity Crisis — the template's example event is still registered in The City
+  (`CenturionMod.receivePostInitialize`, `BaseMod.addEvent(IdentityCrisisEvent...)`) and uses template art
+  `events/IdentityCrisisEvent.png` / `IdentityCrisisEvent2.png`. Replace it or unregister it.
+
+## Unfinished features
+
+- [ ] Iron Helm ranks 7 and 10+ have no rank reward (design: rank 7 = Companion or Might/Magic, rank 10 = Brawn or Brain).
+- [ ] Sword & Shield stance is a stub: `SwordShieldStance.use` just gives 3 Razor. The card text promises a choice of
+  Tower / Spiked / Warded shield (design: +2|3 Dex, +3|5 Thorns, +1|2 Artifact), and none of those cards exist.
+  The S&S stance card pool in `Centurion.getStanceCardPool` is empty.
+- [ ] Two-Handed: Warhammer is commented out of `TwoHandedStance.use` but still promised in the card text
+  (design: Attacks deal 50|100% more damage against Block). Art exists: `cards/powers/Warhammer.png`.
+  The Two-Handed stance pool has only Knock Back and Heavy Blow.
+- [ ] Punch Bag quest reward is a plain Shield (`PunchBagPower`, "TODO new UltimateShield()").
+- [ ] Rank Up card is unfinished: all three modal options give another Rank Up, strings are hard-coded. Finish or remove.
+- [ ] Two Handed and Sword & Shield card text doesn't say "SoulBound." (Dual Wield does; all three are soulbound).
+
+## Bugs
+
+- [ ] `BleedDownPower.onRemove` and `ThornsDownPower.onRemove` read `getPower(...Up...).amount` without a null check (crash if the Up power is gone).
+- [ ] `PunchBag` card has no card strings (log: "CardString: centurion:PunchBag not found").
+- [ ] Beat Down / Punch Bag reward lets you pick any Strike-tagged card (e.g. Opportune Strike), not just a basic Strike.
+  Punch Bag probably should pick a Shield/Defend.
+- [ ] Opportune Strike uses `getIntentDmg()` once per monster, so multi-hit intents count as one hit.
+- [ ] Bring It On counts dying and half-dead monsters (checks `isDead`/`escaped`; use `isDeadOrEscaped()` and `halfDead`).
+- [ ] Razor makes a sound on every Attack (`RazorPower.onAttack` / `onAfterUseCard` use `flash()`; use `flashWithoutSound()`).
+
+## To test
+
+- [ ] Repeating Strike played via Blade Storm: does the doubling count the copies correctly?
+- [ ] Prepared: old note says "1 less block on upgrade". Code is 2 Block, 5 upgraded, Filter = Block gained. Check in game or decide.
+
+## Text
+
+- [ ] Vampires event text still says "Join us, basic one" (`DefaultMod-Character-Strings.json`, TEXT[2])
+
+## Cleanup: unused template leftovers
+
+- [ ] `relics/BottledPlaceholderRelic.java` + `patches/relics/BottledPlaceholderField.java` (registration commented out)
+- [ ] `powers/CommonPower.java` + `actions/UncommonPowerAction.java` (nothing uses them)
+- [ ] `orbs/DefaultOrb.java` + `orbs/default_orb.png`
+- [ ] Card strings with no card class: `DoubleStrike`, `DefaultCommonPower`, `DefaultUncommonPower`, `DefaultRareSkill`
+- [ ] `charSelect/DefaultCharacterButton.png` (replaced by `CenturionCharacterButton.png`)
+- [ ] `char/centurion/skeleton.*` and `char/centurion/Spriter/` (the sprite now loads from the base game)
+- [ ] `char/centurion/main2.png`, `char/centurion/Untitled.png` (not referenced)
+
+## Ideas (from the design notes, not started)
+
+- Study Foe (1): if the enemy intends to attack gain 2(3) Strength, to block gain 2(3) Dexterity, else 1 of each.
+- Midas Touch (2(1)): deal 1 damage; if it kills an Elite, replace a non-rare card in your deck with a higher-rarity one. Fleeting.
+- Companion cards (rank 7): Mystic, Slaver or Jaw Worm ally.
+- Might or Magic (+2|3 Strength, +1 Energy every 4|3 turns, or 3|4 Block each turn).
+- Brawn or Brain (rank 10): per-stance pair of cards added to hand.
+- Morning Star offhand (every 2nd Attack applies Weak/Vulnerable) — Mace exists instead.
+- Razor Thorns: a card/power that applies Bleed to attackers.
+- Replace the one-shot Razor on cards with cards that give Razor plus Block or Draw.
+- Shared attack effect chosen by damage (slash vs blunt, light vs heavy); several cards do this by hand now.
+- Stance symbols on stance-pool cards.
+- Let the Library event and boss rewards offer stance cards.
+- Token/stance cards as their own card colour (Marisa mod does this); stats tracking (Animator mod does this).

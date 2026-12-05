@@ -18,7 +18,7 @@ public class SwordShieldStance extends AbstractDynamicCard {
     // TEXT DECLARATION
 
     public static final String ID = centurion.CenturionMod.makeID(SwordShieldStance.class.getSimpleName());
-    public static final String IMG = makeCardPath("Skill.png");
+    public static final String IMG = makeCardPath(makeImageName(CardType.SKILL, SwordShieldStance.class.getSimpleName()));
     private static final CardStrings cardStrings = CardCrawlGame.languagePack.getCardStrings(ID);
     public static final String UPGRADE_DESCRIPTION = cardStrings.UPGRADE_DESCRIPTION;
 

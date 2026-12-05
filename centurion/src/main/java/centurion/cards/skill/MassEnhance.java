@@ -37,7 +37,9 @@ public class MassEnhance extends AbstractDynamicCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        CardGroup cards = p.drawPile;
+        // Build a separate group: adding to p.drawPile directly would put hand/discard cards in two piles at once.
+        CardGroup cards = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
+        cards.group.addAll(p.drawPile.group);
         cards.group.addAll(p.discardPile.group);
         cards.group.addAll(p.hand.group);
         ArrayList<CardType> types = new ArrayList<AbstractCard.CardType>();

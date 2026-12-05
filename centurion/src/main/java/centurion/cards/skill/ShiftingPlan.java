@@ -49,8 +49,51 @@ public class ShiftingPlan extends AbstractDynamicCard {
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         if (this.transformedCard != null) {
-            transformedCard.applyPowers();
+            // Recalculate against the actual target so things like Vulnerable count.
+            if (m != null) transformedCard.calculateCardDamage(m);
+            else transformedCard.applyPowers();
             transformedCard.use(p, m);
+        }
+    }
+
+    // Let the transformed card do its own math (e.g. Opportune Strike's incoming-damage check),
+    // then show its results on this card.
+    @Override
+    public void applyPowers() {
+        if (this.transformedCard == null) {
+            super.applyPowers();
+            return;
+        }
+        transformedCard.applyPowers();
+        copyCalculatedValues();
+    }
+
+    @Override
+    public void calculateCardDamage(AbstractMonster mo) {
+        if (this.transformedCard == null) {
+            super.calculateCardDamage(mo);
+            return;
+        }
+        transformedCard.calculateCardDamage(mo);
+        copyCalculatedValues();
+    }
+
+    private void copyCalculatedValues() {
+        this.baseDamage = transformedCard.baseDamage;
+        this.damage = transformedCard.damage;
+        this.isDamageModified = transformedCard.isDamageModified;
+        this.multiDamage = transformedCard.multiDamage;
+        this.baseBlock = transformedCard.baseBlock;
+        this.block = transformedCard.block;
+        this.isBlockModified = transformedCard.isBlockModified;
+        this.baseMagicNumber = transformedCard.baseMagicNumber;
+        this.magicNumber = transformedCard.magicNumber;
+        this.isMagicNumberModified = transformedCard.isMagicNumberModified;
+        if (transformedCard instanceof AbstractDynamicCard) {
+            AbstractDynamicCard t = (AbstractDynamicCard) transformedCard;
+            this.defaultBaseSecondMagicNumber = t.defaultBaseSecondMagicNumber;
+            this.defaultSecondMagicNumber = t.defaultSecondMagicNumber;
+            this.isDefaultSecondMagicNumberModified = t.isDefaultSecondMagicNumberModified;
         }
     }
 

@@ -8,7 +8,7 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.PowerStrings;
 
 public class BleedDownPower extends AbstractDefaultPower {
-    public static final String POWER_ID = centurion.CenturionMod.makeID(ThornsDownPower.class.getSimpleName());
+    public static final String POWER_ID = centurion.CenturionMod.makeID(BleedDownPower.class.getSimpleName());
     private static final PowerStrings powerStrings = CardCrawlGame.languagePack.getPowerStrings(POWER_ID);
     public static final String NAME = powerStrings.NAME;
     public static final String[] DESCRIPTIONS = powerStrings.DESCRIPTIONS;

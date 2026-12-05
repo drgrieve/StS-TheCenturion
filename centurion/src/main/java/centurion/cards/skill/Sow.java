@@ -28,6 +28,7 @@ public class Sow extends AbstractDynamicCard {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         this.setSecondaryValues();
         this.exhaust = true;
+        this.cardsToPreview = new MarkOfDeath();
     }
 
     @Override
@@ -48,6 +49,7 @@ public class Sow extends AbstractDynamicCard {
 
     @Override
     public void upgrade() {
+        if (!this.upgraded) this.cardsToPreview.upgrade();
         this.defaultUpgrade();
     }
 
