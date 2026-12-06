@@ -39,11 +39,12 @@ public class TrustyAxe extends AbstractDynamicCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new BleedUpPower(p, 1), 1));
-        AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new BleedDownPower(p, 1), 1));
-        // if (p.hasPower(RazorPower.POWER_ID)) {
-        //     ((RazorPower)p.getPower(RazorPower.POWER_ID)).increaseCurrentBleed(1);
-        // }
+        // Only with Razor: +1 Bleed this turn (More Bleed now, taken back by Bleed Down next turn).
+        // Razor is still up here; it only drops by 1 after this Attack resolves.
+        if (p.hasPower(RazorPower.POWER_ID) && p.getPower(RazorPower.POWER_ID).amount > 0) {
+            AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new BleedUpPower(p, 1), 1));
+            AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new BleedDownPower(p, 1), 1));
+        }
         AbstractDungeon.actionManager.addToBottom(
             new DamageAction(m, new DamageInfo(p, damage, damageTypeForTurn),
                     AbstractGameAction.AttackEffect.SLASH_HORIZONTAL));

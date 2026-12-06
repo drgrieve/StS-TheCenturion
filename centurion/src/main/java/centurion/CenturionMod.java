@@ -429,6 +429,8 @@ public class CenturionMod implements
         BaseMod.addCard(new DualWieldStance());
         BaseMod.addCard(new Dagger());
         BaseMod.addCard(new Greatsword());
+        BaseMod.addCard(new BattleAxe());
+        BaseMod.addCard(new Warhammer());
         BaseMod.addCard(new Sword());
         BaseMod.addCard(new SwordShieldStance());
 

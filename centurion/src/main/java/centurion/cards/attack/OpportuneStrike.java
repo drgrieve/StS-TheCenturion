@@ -1,5 +1,6 @@
 package centurion.cards.attack;
 
+import basemod.ReflectionHacks;
 import centurion.CenturionMod;
 import centurion.actions.DamageAsBlockAction;
 import centurion.cards.AbstractDynamicCard;
@@ -69,7 +70,7 @@ public class OpportuneStrike extends AbstractDynamicCard {
         int incomingDamage = -AbstractDungeon.player.currentBlock;
         for (AbstractMonster mon : (AbstractDungeon.getMonsters()).monsters) {
             if (!mon.isDeadOrEscaped()) {
-                if (mon.getIntentDmg() >= 0) incomingDamage+= mon.getIntentDmg();
+                incomingDamage += incomingDamageFrom(mon);
             }
         }
         if (incomingDamage > 0) {
@@ -77,6 +78,15 @@ public class OpportuneStrike extends AbstractDynamicCard {
             return this.damage - incomingDamage;
         }
         return this.damage;
+    }
+
+    // getIntentDmg() is the damage of one hit; multi-hit intents (e.g. 6x2) hit intentMultiAmt times.
+    private static int incomingDamageFrom(AbstractMonster mon) {
+        int perHit = mon.getIntentDmg();
+        if (perHit < 0) return 0; // not attacking
+        boolean isMulti = (Boolean) ReflectionHacks.getPrivate(mon, AbstractMonster.class, "isMultiDmg");
+        int hits = isMulti ? (Integer) ReflectionHacks.getPrivate(mon, AbstractMonster.class, "intentMultiAmt") : 1;
+        return perHit * Math.max(hits, 1);
     }
 
     @Override

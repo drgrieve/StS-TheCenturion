@@ -80,6 +80,7 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] Razor Gain — both missing
 - [ ] Thorns Up — `ThornsUp.png` missing (small exists)
 - [ ] Whirling Blade — both missing
+- [ ] Warhammer — `Warhammer.png` / `WarhammerSmall.png` are a simple drawn hammer placeholder
 
 ### Character and UI
 
@@ -103,9 +104,7 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] Sword & Shield stance is a stub: `SwordShieldStance.use` just gives 3 Razor. The card text promises a choice of
   Tower / Spiked / Warded shield (design: +2|3 Dex, +3|5 Thorns, +1|2 Artifact), and none of those cards exist.
   The S&S stance card pool in `Centurion.getStanceCardPool` is empty.
-- [ ] Two-Handed: Warhammer is commented out of `TwoHandedStance.use` but still promised in the card text
-  (design: Attacks deal 50|100% more damage against Block). Art exists: `cards/powers/Warhammer.png`.
-  The Two-Handed stance pool has only Knock Back and Heavy Blow.
+- [ ] Two-Handed stance pool has only Knock Back and Heavy Blow.
 - [ ] Punch Bag quest reward is a plain Shield (`PunchBagPower`, "TODO new UltimateShield()").
 - [ ] Rank Up card is unfinished: all three modal options give another Rank Up, strings are hard-coded. Finish or remove.
 - [ ] Two Handed and Sword & Shield card text doesn't say "SoulBound." (Dual Wield does; all three are soulbound).
@@ -116,7 +115,6 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] `PunchBag` card has no card strings (log: "CardString: centurion:PunchBag not found").
 - [ ] Beat Down / Punch Bag reward lets you pick any Strike-tagged card (e.g. Opportune Strike), not just a basic Strike.
   Punch Bag probably should pick a Shield/Defend.
-- [ ] Opportune Strike uses `getIntentDmg()` once per monster, so multi-hit intents count as one hit.
 - [ ] Bring It On counts dying and half-dead monsters (checks `isDead`/`escaped`; use `isDeadOrEscaped()` and `halfDead`).
 - [ ] Razor makes a sound on every Attack (`RazorPower.onAttack` / `onAfterUseCard` use `flash()`; use `flashWithoutSound()`).
 
@@ -138,6 +136,16 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] `charSelect/DefaultCharacterButton.png` (replaced by `CenturionCharacterButton.png`)
 - [ ] `char/centurion/skeleton.*` and `char/centurion/Spriter/` (the sprite now loads from the base game)
 - [ ] `char/centurion/main2.png`, `char/centurion/Untitled.png` (not referenced)
+
+## Plan: rework Wish
+
+Problem: at high X there are few cards of cost X-1 to choose from. X-cost cards were tried and dropped
+(a Wished X card can't be used on the turn you Wish).
+
+- [ ] Add Wish-only cards (not in the normal reward pool) to fill out the 2, 3 and 4 cost choices.
+- [ ] Cap Wish at 5 energy (now 6, or 5 when upgraded; see `Wish.canPlay`).
+- [ ] A capped X spell is unusual, so look at an alternative to X. For example a fixed cost with a choice of tier,
+  or a cost that scales some other way.
 
 ## Ideas (from the design notes, not started)
 

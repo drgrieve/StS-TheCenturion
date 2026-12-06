@@ -192,6 +192,13 @@
                         " #yBlade into your hand."
                 ]
         },
+        "centurion:WarhammerPower": {
+                "NAME": "Warhammer",
+                "DESCRIPTIONS": [
+                        "Your Attacks deal #b",
+                        "% bonus damage to #yBlock. The bonus can't exceed the enemy's #yBlock."
+                ]
+        },
         "centurion:CommonPower": {
                 "NAME": "Placeholder Power",
                 "DESCRIPTIONS": ["You applied #b", " keyword.", " keywords."]

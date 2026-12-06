@@ -102,7 +102,7 @@ public class RazorPower extends AbstractDefaultPower {
     public int calculateBleed() {
         int currentBleed = 1;
         if (owner.hasPower(BleedUpPower.POWER_ID)) {
-            currentBleed += owner.getPower(RazorPower.POWER_ID).amount;
+            currentBleed += owner.getPower(BleedUpPower.POWER_ID).amount; // More Bleed's stacks, not Razor's
         }
         return currentBleed;
     }

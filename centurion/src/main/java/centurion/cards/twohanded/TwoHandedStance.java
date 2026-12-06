@@ -42,7 +42,7 @@ public class TwoHandedStance extends AbstractDynamicCard {
         CardGroup cards = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
         cards.addToTop(new Greatsword());
         cards.addToTop(new BattleAxe());
-        //cards.addToTop(new Warhammer());
+        cards.addToTop(new Warhammer());
         AbstractDungeon.actionManager.addToBottom(
                 new DiscoverAction(cards, cardStrings.EXTENDED_DESCRIPTION[0], this.upgraded ? DiscoverAction.CardOption.UPGRADE : DiscoverAction.CardOption.NONE));
     }

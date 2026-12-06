@@ -319,6 +319,10 @@
     "DESCRIPTION": "The first Attack card you play each turn is played twice.",
     "UPGRADE_DESCRIPTION": "The first !M! Attack cards you play each turn are played twice."
   },
+  "centurion:Warhammer": {
+    "NAME": "Warhammer",
+    "DESCRIPTION": "Your Attacks deal !M!% bonus damage to enemy Block. NL The bonus can't exceed their Block."
+  },
   "centurion:Wish": {
     "NAME": "Wish",
     "DESCRIPTION": "Choose a X-1 cost card to add to your hand. It costs 0 until played. NL Exhaust.",
