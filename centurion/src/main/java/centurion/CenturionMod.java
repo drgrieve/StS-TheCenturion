@@ -447,8 +447,8 @@ public class CenturionMod implements
         BaseMod.addCard(new EnhancingShield());
         BaseMod.addCard(new EnhancingStrike());
         BaseMod.addCard(new FatalBlow());
+        BaseMod.addCard(new FollowThrough());
         BaseMod.addCard(new Jab());
-        BaseMod.addCard(new OpportuneStrike());
         BaseMod.addCard(new Prepared());
         BaseMod.addCard(new ReadyShield());
         BaseMod.addCard(new Reconnaissance());
@@ -468,6 +468,7 @@ public class CenturionMod implements
         BaseMod.addCard(new BloodSpirit());
         BaseMod.addCard(new BringItOn());
         BaseMod.addCard(new CounterAttack());
+        BaseMod.addCard(new OpportuneStrike());
         BaseMod.addCard(new DeepCut());
         BaseMod.addCard(new Defiance());
         BaseMod.addCard(new Execution());
@@ -518,6 +519,7 @@ public class CenturionMod implements
         UnlockTracker.unlockCard(CounterOffensive.ID);
         UnlockTracker.unlockCard(EnhancingShield.ID);
         UnlockTracker.unlockCard(EnhancingStrike.ID);
+        UnlockTracker.unlockCard(FollowThrough.ID);
         UnlockTracker.unlockCard(Jab.ID);
         UnlockTracker.unlockCard(Prepared.ID);
         UnlockTracker.unlockCard(Reconnaissance.ID);

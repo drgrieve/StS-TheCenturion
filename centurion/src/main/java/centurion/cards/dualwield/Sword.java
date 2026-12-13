@@ -1,6 +1,7 @@
 package centurion.cards.dualwield;
 
 import centurion.cards.AbstractDynamicCard;
+import centurion.cards.token.QuickStrike;
 import centurion.characters.Centurion;
 import centurion.powers.QuickStrikePower;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
@@ -38,6 +39,7 @@ public class Sword extends AbstractDynamicCard {
 
     public Sword() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
+        this.cardsToPreview = new QuickStrike();
     }
 
     // Actions the card should do.
@@ -52,6 +54,7 @@ public class Sword extends AbstractDynamicCard {
         if (!upgraded) {
             upgradeName();
             rawDescription = UPGRADE_DESCRIPTION;
+            this.cardsToPreview.upgrade(); // upgraded Sword adds upgraded Quick Strikes
             initializeDescription();
         }
     }

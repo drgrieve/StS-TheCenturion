@@ -20,7 +20,7 @@ public class OpportuneStrike extends AbstractDynamicCard {
 
     public static final String ID = CenturionMod.makeID(OpportuneStrike.class.getSimpleName());
 
-    private static final CardRarity RARITY = CardRarity.COMMON;
+    private static final CardRarity RARITY = CardRarity.UNCOMMON;
     private static final CardTarget TARGET = CardTarget.ENEMY;
     private static final CardType TYPE = CardType.ATTACK;
     public static final CardColor COLOR = Centurion.Enums.COLOR_GRAY;
@@ -81,7 +81,11 @@ public class OpportuneStrike extends AbstractDynamicCard {
     }
 
     // getIntentDmg() is the damage of one hit; multi-hit intents (e.g. 6x2) hit intentMultiAmt times.
+    // The game only refreshes intentDmg / isMultiDmg / intentMultiAmt for attack moves, so after a
+    // non-attack move they still hold the last attack. getIntentBaseDmg() is reset every move
+    // (-1 when not attacking), so check it first (vanilla Spot Weakness does the same).
     private static int incomingDamageFrom(AbstractMonster mon) {
+        if (mon.getIntentBaseDmg() < 0) return 0;
         int perHit = mon.getIntentDmg();
         if (perHit < 0) return 0; // not attacking
         boolean isMulti = (Boolean) ReflectionHacks.getPrivate(mon, AbstractMonster.class, "isMultiDmg");

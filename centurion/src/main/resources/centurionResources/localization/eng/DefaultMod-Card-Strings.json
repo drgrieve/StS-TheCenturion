@@ -395,6 +395,10 @@
     "NAME": "Reconnaissance",
     "DESCRIPTION": "Deal !D! damage. NL centurion:Filter for the amount of damage dealt."
   },
+  "centurion:FollowThrough": {
+    "NAME": "Follow Through",
+    "DESCRIPTION": "Deal !D! damage. NL Afterwards, gain !M! centurion:Razor."
+  },
   "centurion:StrategicCut": {
     "NAME": "Strategic Cut",
     "DESCRIPTION": "Gain !M! centurion:Razor. Increase centurion:Razor centurion:Bleed by !centurion:SecondMagic! for this turn. NL Deal !D! damage."

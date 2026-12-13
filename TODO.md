@@ -4,7 +4,7 @@ Paths below are relative to `centurion/src/main/resources/centurionResources/ima
 
 ## Art: placeholders still in use
 
-### Cards on the template's generic art (28)
+### Cards on the template's generic art (29)
 
 These cards point at one of the template's four shared images instead of their own art.
 To give a card real art: add `<type>s/<CardName>.png` (250×190) and `<type>s/<CardName>_p.png` (500×380),
@@ -16,7 +16,7 @@ To make both sizes, use the art tool in the Dropbox `Documents/StS-Centurion` fo
 2. Run `run.bat`.
 3. Take `images/<Type>s/<CardName>.png` and `_p.png` for the right card type.
 
-The tool renders every type, so ignore the others. The source art for all 28 cards below still has to be found.
+The tool renders every type, so ignore the others. The source art for all 29 cards below still has to be found.
 The folder has no source images for them.
 
 **Template `Skill.png` (the red flower picture)**
@@ -40,6 +40,7 @@ The folder has no source images for them.
 - [ ] Trusty Axe — `cards/TrustyAxe.java`
 - [ ] Ultimate Strike — `cards/UltimateStrike.java`
 - [ ] Jab — `cards/attack/Jab.java`
+- [ ] Follow Through — `cards/attack/FollowThrough.java`
 - [ ] Feint — `cards/dualwield/Feint.java`
 - [ ] Murder All The Things — `cards/dualwield/MurderAllTheThings.java`
 - [ ] Slash and Parry — `cards/dualwield/SlashAndParry.java`
@@ -84,7 +85,6 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 
 ### Character and UI
 
-- [ ] Character select background — `charSelect/DefaultCharacterPortraitBG.png` (template "?"), 1920×1200
 - [ ] Campfire poses — `char/centurion/shoulder.png`, `shoulder2.png` (template character)
 - [ ] Corpse — `char/centurion/corpse.png` (template character)
 - [ ] Energy orb — `char/centurion/orb/layer*.png`, `vfx.png` (template grey orb)
