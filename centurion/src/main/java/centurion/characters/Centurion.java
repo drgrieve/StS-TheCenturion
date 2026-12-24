@@ -220,6 +220,9 @@ public class Centurion extends CustomPlayer {
         return retVal;
     }
 
+    // Chance for each reward card to become a stance card of the same rarity.
+    private static final float STANCE_CARD_CHANCE = 0.25F;
+
     public AbstractCard modifyCardReward(AbstractCard card, CardGroup stanceCards) {
         StanceType stance = getStanceType();
 
@@ -228,8 +231,7 @@ public class Centurion extends CustomPlayer {
 
         Float nextFloat = AbstractDungeon.cardRng.random();
         logger.info("Stance rng:" + nextFloat);
-        //if (AbstractDungeon.cardRng.randomBoolean(0.15f)) {
-        if(nextFloat < 0.15F) {
+        if (nextFloat < STANCE_CARD_CHANCE) {
             AbstractCard replacementCard = getStanceReplacementCard(card, stanceCards);
             if (replacementCard != null) {
                 logger.info("Card to replace:" + card.cardID);
@@ -282,7 +284,7 @@ public class Centurion extends CustomPlayer {
         cards.add(new ShieldWall());
 
         cards.add(new ShieldBash());
-        cards.add(new Repel());
+        cards.add(new WardingRune());
         cards.add(new HoldTheLine());
         cards.add(new BlessedShield());
         cards.add(new RazorThorns());

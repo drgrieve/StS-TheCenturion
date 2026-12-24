@@ -199,8 +199,8 @@
                         "% bonus damage to #yBlock. The bonus can't exceed the enemy's #yBlock."
                 ]
         },
-        "centurion:RepelPower": {
-                "NAME": "Repel",
+        "centurion:WardingRunePower": {
+                "NAME": "Warding Rune",
                 "DESCRIPTIONS": [
                         "Whenever your #yArtifact blocks a debuff, gain #b",
                         " #yBlock and deal #b",

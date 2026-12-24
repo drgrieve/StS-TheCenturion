@@ -1,6 +1,6 @@
 package centurion.patches;
 
-import centurion.powers.RepelPower;
+import centurion.powers.WardingRunePower;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePostfixPatch;
 import com.megacrit.cardcrawl.powers.AbstractPower;
@@ -13,7 +13,7 @@ public class ArtifactTriggerPatch {
     @SpirePostfixPatch
     public static void Postfix(ArtifactPower __instance) {
         if (__instance.owner == null) return;
-        AbstractPower repel = __instance.owner.getPower(RepelPower.POWER_ID);
-        if (repel instanceof RepelPower) ((RepelPower) repel).onArtifactTriggered();
+        AbstractPower wardingRune = __instance.owner.getPower(WardingRunePower.POWER_ID);
+        if (wardingRune instanceof WardingRunePower) ((WardingRunePower) wardingRune).onArtifactTriggered();
     }
 }

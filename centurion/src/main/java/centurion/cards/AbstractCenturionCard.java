@@ -23,6 +23,8 @@ public abstract class AbstractCenturionCard extends CustomCard {
     public int enhanceCount;
     public boolean reshuffleOnUse = false; //if true -> don't discard on next use, has to be reset in the "use" method (from witchmod)
 
+    public final String stanceSymbol = findStanceSymbol(); // image name in images/stances, or null for a base card
+
     public AbstractCenturionCard(final String id,
                                  final String name,
                                  final String img,
@@ -71,6 +73,15 @@ public abstract class AbstractCenturionCard extends CustomCard {
     protected void retainLower() {
         this.retainVariable--;
         this.isRetainVariableModified = true;
+    }
+
+    // A card belongs to a stance when it is in that stance's package.
+    private String findStanceSymbol() {
+        String className = getClass().getName();
+        if (className.startsWith("centurion.cards.dualwield.")) return "DualWield";
+        if (className.startsWith("centurion.cards.twohanded.")) return "TwoHanded";
+        if (className.startsWith("centurion.cards.swordshield.")) return "SwordShield";
+        return null;
     }
 
     // Cards whose damage or Block is calculated (so the base is 0) can override this.

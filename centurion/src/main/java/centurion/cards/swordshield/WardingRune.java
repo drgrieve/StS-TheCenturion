@@ -2,7 +2,7 @@ package centurion.cards.swordshield;
 
 import centurion.cards.AbstractDynamicCard;
 import centurion.characters.Centurion;
-import centurion.powers.RepelPower;
+import centurion.powers.WardingRunePower;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -11,9 +11,9 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 import static centurion.CenturionMod.makeCardPath;
 
-public class Repel extends AbstractDynamicCard {
+public class WardingRune extends AbstractDynamicCard {
 
-    public static final String ID = centurion.CenturionMod.makeID(Repel.class.getSimpleName());
+    public static final String ID = centurion.CenturionMod.makeID(WardingRune.class.getSimpleName());
 
     private static final CardRarity RARITY = CardRarity.UNCOMMON;
     private static final CardTarget TARGET = CardTarget.SELF;
@@ -23,7 +23,7 @@ public class Repel extends AbstractDynamicCard {
 
     private static final int COST = 1;
 
-    public Repel() {
+    public WardingRune() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         this.MAGIC_NUMBER = 10;
         this.UPGRADE_PLUS_MAGIC_NUMBER = 5;
@@ -32,7 +32,7 @@ public class Repel extends AbstractDynamicCard {
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new RepelPower(p, this.magicNumber), this.magicNumber));
+        AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new WardingRunePower(p, this.magicNumber), this.magicNumber));
     }
 
     @Override
@@ -43,7 +43,7 @@ public class Repel extends AbstractDynamicCard {
     @Override
     public AbstractCard makeCopy()
     {
-        return new Repel();
+        return new WardingRune();
     }
 
 }

@@ -382,8 +382,8 @@
       " NL (Deals !D! damage)"
     ]
   },
-  "centurion:Repel": {
-    "NAME": "Repel",
+  "centurion:WardingRune": {
+    "NAME": "Warding Rune",
     "DESCRIPTION": "Whenever your Artifact blocks a debuff, gain !M! Block and deal !M! damage to ALL enemies."
   },
   "centurion:HoldTheLine": {

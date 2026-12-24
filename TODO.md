@@ -63,7 +63,7 @@ The folder has no source images for them.
 
 **Template `Power.png` (the red flower picture again)**
 
-- [ ] Repel — `cards/swordshield/Repel.java`
+- [ ] Warding Rune — `cards/swordshield/WardingRune.java`
 - [ ] Razor Thorns — `cards/swordshield/RazorThorns.java`
 - [ ] Testudo — `cards/swordshield/Testudo.java`
 - [ ] Diamond Edged Blade — `cards/DiamondEdgedBlade.java`
@@ -92,7 +92,7 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] Razor Gain — both missing
 - [ ] Thorns Up — `ThornsUp.png` missing (small exists)
 - [ ] Whirling Blade — both missing
-- [ ] Repel, Razor Thorns, Testudo — borrow base game icons (`loadRegion` in each power class)
+- [ ] Warding Rune, Razor Thorns, Testudo — borrow base game icons (`loadRegion` in each power class)
 - [ ] Warhammer — `Warhammer.png` / `WarhammerSmall.png` are a simple drawn hammer placeholder
 
 ### Character and UI
@@ -128,10 +128,11 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 
 ## To test
 
+- [ ] Stance symbols: check the top right corner of stance cards in hand, rewards, the deck and the zoomed view.
 - [ ] Stance cards in rewards: they show up in all three stances, no card appears twice in one reward, and they survive save and reload.
 - [ ] Sequel: check its new text, damage, Enhance and shuffle.
 - [ ] Sword & Shield: play it and its upgrade, pick each of the Tower, Spiked and Warded shields, and check the values and art.
-- [ ] Sword & Shield pool: all 10 cards, above all Repel (Artifact blocking a debuff), Testudo (half Block kept) and Shield Bash (damage shown, Enhance).
+- [ ] Sword & Shield pool: all 10 cards, above all Warding Rune (Artifact blocking a debuff), Testudo (half Block kept) and Shield Bash (damage shown, Enhance).
 - [ ] Repeating Strike played via Blade Storm: does the doubling count the copies correctly?
 - [ ] Prepared: old note says "1 less block on upgrade". Code is 2 Block, 5 upgraded, Filter = Block gained. Check in game or decide.
 
@@ -169,6 +170,5 @@ Problem: at high X there are few cards of cost X-1 to choose from. X-cost cards 
 - Morning Star offhand (every 2nd Attack applies Weak/Vulnerable) — Mace exists instead.
 - Replace the one-shot Razor on cards with cards that give Razor plus Block or Draw.
 - Shared attack effect chosen by damage (slash vs blunt, light vs heavy); several cards do this by hand now.
-- Stance symbols on stance-pool cards.
 - Let the Library event and boss rewards offer stance cards.
 - Token/stance cards as their own card colour (Marisa mod does this); stats tracking (Animator mod does this).

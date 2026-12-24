@@ -7,11 +7,11 @@ import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 
 // Called from patches.ArtifactTriggerPatch when the owner's Artifact blocks a debuff.
-public class RepelPower extends AbstractDefaultPower {
+public class WardingRunePower extends AbstractDefaultPower {
 
-    public static final String POWER_ID = centurion.CenturionMod.makeID(RepelPower.class.getSimpleName());
+    public static final String POWER_ID = centurion.CenturionMod.makeID(WardingRunePower.class.getSimpleName());
 
-    public RepelPower(AbstractCreature owner, int amount) {
+    public WardingRunePower(AbstractCreature owner, int amount) {
         this.initializePower(POWER_ID, PowerType.BUFF, owner, amount);
         this.updateDescription();
         this.loadRegion("flameBarrier"); // placeholder: base game icon
