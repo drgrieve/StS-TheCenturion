@@ -64,7 +64,7 @@ public class EnhanceAction extends AbstractGameAction {
             CardGroup tmpGroup = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
             for(AbstractCard c: cards.group) {
                 boolean passesTag = !mustBeTagged || (c.hasTag(AbstractCard.CardTags.STRIKE) || c.hasTag(CustomTags.SHIELD));
-                if (passesTag && cardTypes.contains(c.type) && ((c.baseBlock > 0) || c.baseDamage > 0)) {
+                if (passesTag && cardTypes.contains(c.type) && canEnhance(c)) {
                     tmpGroup.addToTop(c);
                 }
             }
@@ -105,6 +105,11 @@ public class EnhanceAction extends AbstractGameAction {
             AbstractDungeon.gridSelectScreen.selectedCards.clear();
         }
         this.isDone = true;
+    }
+
+    private boolean canEnhance(AbstractCard c) {
+        if (c instanceof AbstractCenturionCard) return ((AbstractCenturionCard)c).canEnhance();
+        return c.baseBlock > 0 || c.baseDamage > 0;
     }
 
     private void enhance(AbstractCard c) {

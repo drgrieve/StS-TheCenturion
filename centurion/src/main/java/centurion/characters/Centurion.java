@@ -249,31 +249,76 @@ public class Centurion extends CustomPlayer {
         return replacementCard;
     }
 
+    public static ArrayList<AbstractCard> twoHandedPool() {
+        ArrayList<AbstractCard> cards = new ArrayList<>();
+        cards.add(new KnockBack());
+
+        cards.add(new HeavyBlow());
+        return cards;
+    }
+
+    public static ArrayList<AbstractCard> dualWieldPool() {
+        ArrayList<AbstractCard> cards = new ArrayList<>();
+        cards.add(new Caution());
+        cards.add(new Sequel());
+        cards.add(new Feint());
+        cards.add(new Probe());
+
+        cards.add(new Patience());
+        cards.add(new SlashAndParry());
+        cards.add(new Quicksilver());
+        cards.add(new MurderAllTheThings());
+
+        cards.add(new BladeWork());
+        cards.add(new BladeStorm());
+        cards.add(new WindForm());
+        return cards;
+    }
+
+    public static ArrayList<AbstractCard> swordShieldPool() {
+        ArrayList<AbstractCard> cards = new ArrayList<>();
+        cards.add(new ShieldCharge());
+        cards.add(new BarbedStrike());
+        cards.add(new ShieldWall());
+
+        cards.add(new ShieldBash());
+        cards.add(new Repel());
+        cards.add(new HoldTheLine());
+        cards.add(new BlessedShield());
+        cards.add(new RazorThorns());
+
+        cards.add(new Testudo());
+        cards.add(new IronMaiden());
+        return cards;
+    }
+
+    public static ArrayList<AbstractCard> allStancePools() {
+        ArrayList<AbstractCard> cards = twoHandedPool();
+        cards.addAll(dualWieldPool());
+        cards.addAll(swordShieldPool());
+        return cards;
+    }
+
+    // Stance cards are only offered through getStanceCardPool, never as normal rewards.
+    @Override
+    public ArrayList<AbstractCard> getCardPool(ArrayList<AbstractCard> tmpPool) {
+        super.getCardPool(tmpPool);
+        for (AbstractCard stanceCard : allStancePools()) tmpPool.removeIf(c -> c.cardID.equals(stanceCard.cardID));
+        return tmpPool;
+    }
+
     public CardGroup getStanceCardPool() {
         StanceType stance = getStanceType();
         CardGroup cards = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
         switch (stance) {
             case TwoHanded:
-                cards.addToBottom(new KnockBack());
-
-                cards.addToBottom(new HeavyBlow());
+                for (AbstractCard c : twoHandedPool()) cards.addToBottom(c);
                 break;
             case DualWield:
-                cards.addToBottom(new Caution());
-                cards.addToBottom(new Sequel());
-                cards.addToBottom(new Feint());
-                cards.addToBottom(new Probe());
-
-                cards.addToBottom(new Patience());
-                cards.addToBottom(new SlashAndParry());
-                cards.addToBottom(new Quicksilver());
-                cards.addToBottom(new MurderAllTheThings());
-
-                cards.addToBottom(new BladeWork());
-                cards.addToBottom(new BladeStorm());
-                cards.addToBottom(new WindForm());
+                for (AbstractCard c : dualWieldPool()) cards.addToBottom(c);
                 break;
             case SwordShield:
+                for (AbstractCard c : swordShieldPool()) cards.addToBottom(c);
                 break;
         }
         return cards;

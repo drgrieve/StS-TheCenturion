@@ -4,7 +4,7 @@ Paths below are relative to `centurion/src/main/resources/centurionResources/ima
 
 ## Art: placeholders still in use
 
-### Cards on the template's generic art (29)
+### Cards on the template's generic art (39)
 
 These cards point at one of the template's four shared images instead of their own art.
 To give a card real art: add `<type>s/<CardName>.png` (250×190) and `<type>s/<CardName>_p.png` (500×380),
@@ -16,7 +16,7 @@ To make both sizes, use the art tool in the Dropbox `Documents/StS-Centurion` fo
 2. Run `run.bat`.
 3. Take `images/<Type>s/<CardName>.png` and `_p.png` for the right card type.
 
-The tool renders every type, so ignore the others. The source art for all 29 cards below still has to be found.
+The tool renders every type, so ignore the others. The source art for all 39 cards below still has to be found.
 The folder has no source images for them.
 
 **Template `Skill.png` (the red flower picture)**
@@ -46,9 +46,16 @@ The folder has no source images for them.
 - [ ] Slash and Parry — `cards/dualwield/SlashAndParry.java`
 - [ ] Dagger (Power) — `cards/dualwield/Dagger.java`
 - [ ] Sword (Power) — `cards/dualwield/Sword.java`
+- [ ] Shield Charge — `cards/swordshield/ShieldCharge.java`
+- [ ] Barbed Strike — `cards/swordshield/BarbedStrike.java`
+- [ ] Shield Bash — `cards/swordshield/ShieldBash.java`
 
 **Template `Defend.png` (shield)**
 
+- [ ] Shield Wall — `cards/swordshield/ShieldWall.java`
+- [ ] Hold the Line — `cards/swordshield/HoldTheLine.java`
+- [ ] Blessed Shield — `cards/swordshield/BlessedShield.java`
+- [ ] Iron Maiden — `cards/swordshield/IronMaiden.java`
 - [ ] Counter Offensive — `cards/CounterOffensive.java`
 - [ ] Defiance — `cards/Defiance.java`
 - [ ] Prepared — `cards/Prepared.java`
@@ -56,6 +63,9 @@ The folder has no source images for them.
 
 **Template `Power.png` (the red flower picture again)**
 
+- [ ] Repel — `cards/swordshield/Repel.java`
+- [ ] Razor Thorns — `cards/swordshield/RazorThorns.java`
+- [ ] Testudo — `cards/swordshield/Testudo.java`
 - [ ] Diamond Edged Blade — `cards/DiamondEdgedBlade.java`
 
 **Own file, but it's a byte-for-byte copy of the template art**
@@ -82,6 +92,7 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] Razor Gain — both missing
 - [ ] Thorns Up — `ThornsUp.png` missing (small exists)
 - [ ] Whirling Blade — both missing
+- [ ] Repel, Razor Thorns, Testudo — borrow base game icons (`loadRegion` in each power class)
 - [ ] Warhammer — `Warhammer.png` / `WarhammerSmall.png` are a simple drawn hammer placeholder
 
 ### Character and UI
@@ -102,7 +113,6 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 ## Unfinished features
 
 - [ ] Iron Helm ranks 7 and 10+ have no rank reward (design: rank 7 = Companion or Might/Magic, rank 10 = Brawn or Brain).
-- [ ] Sword & Shield stance card pool is empty (`Centurion.getStanceCardPool`).
 - [ ] Two-Handed stance pool has only Knock Back and Heavy Blow.
 - [ ] Punch Bag quest reward is a plain Shield (`PunchBagPower`, "TODO new UltimateShield()").
 - [ ] Rank Up card is unfinished: all three modal options give another Rank Up, strings are hard-coded. Finish or remove.
@@ -118,7 +128,10 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 
 ## To test
 
+- [ ] Stance cards in rewards: they show up in all three stances, no card appears twice in one reward, and they survive save and reload.
+- [ ] Sequel: check its new text, damage, Enhance and shuffle.
 - [ ] Sword & Shield: play it and its upgrade, pick each of the Tower, Spiked and Warded shields, and check the values and art.
+- [ ] Sword & Shield pool: all 10 cards, above all Repel (Artifact blocking a debuff), Testudo (half Block kept) and Shield Bash (damage shown, Enhance).
 - [ ] Repeating Strike played via Blade Storm: does the doubling count the copies correctly?
 - [ ] Prepared: old note says "1 less block on upgrade". Code is 2 Block, 5 upgraded, Filter = Block gained. Check in game or decide.
 
@@ -154,7 +167,6 @@ Problem: at high X there are few cards of cost X-1 to choose from. X-cost cards 
 - Might or Magic (+2|3 Strength, +1 Energy every 4|3 turns, or 3|4 Block each turn).
 - Brawn or Brain (rank 10): per-stance pair of cards added to hand.
 - Morning Star offhand (every 2nd Attack applies Weak/Vulnerable) — Mace exists instead.
-- Razor Thorns: a card/power that applies Bleed to attackers.
 - Replace the one-shot Razor on cards with cards that give Razor plus Block or Draw.
 - Shared attack effect chosen by damage (slash vs blunt, light vs heavy); several cards do this by hand now.
 - Stance symbols on stance-pool cards.

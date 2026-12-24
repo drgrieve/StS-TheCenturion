@@ -9,6 +9,8 @@ import javassist.CtBehavior;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.util.ArrayList;
+
 @SpirePatch (
         clz = AbstractDungeon.class,
         method = "getRewardCards"
@@ -19,17 +21,19 @@ public class ModifyRewardCardsPatch {
 
     @SpireInsertPatch(
         locator = Locator.class,
-        localvars = {"c"}
+        localvars = {"c", "retVal2"}
     )
 
-    public static void Insert(AbstractCard c) {
-        //logger.info("RestoreRetainedCardsActionPatch: " + e.cardID);
+    // c needs @ByRef: without it the stance card is chosen but the reward keeps the original card.
+    // retVal2 holds the reward cards already chosen.
+    public static void Insert(@ByRef AbstractCard[] c, ArrayList<AbstractCard> retVal2) {
         if (AbstractDungeon.player instanceof Centurion) {
             Centurion centurion = (Centurion) AbstractDungeon.player;
             CardGroup stanceCards = centurion.getStanceCardPool();
-            logger.info(("Before: " + c.cardID));
-            c = centurion.modifyCardReward(c, stanceCards);
-            logger.info(("After: " + c.cardID));
+            for (AbstractCard chosen : retVal2) stanceCards.group.removeIf(s -> s.cardID.equals(chosen.cardID));
+            logger.info(("Before: " + c[0].cardID));
+            c[0] = centurion.modifyCardReward(c[0], stanceCards);
+            logger.info(("After: " + c[0].cardID));
         }
     }
 

@@ -73,6 +73,11 @@ public abstract class AbstractCenturionCard extends CustomCard {
         this.isRetainVariableModified = true;
     }
 
+    // Cards whose damage or Block is calculated (so the base is 0) can override this.
+    public boolean canEnhance() {
+        return baseDamage > 0 || baseBlock > 0;
+    }
+
     public void enhance() {
         enhance(1);
     }

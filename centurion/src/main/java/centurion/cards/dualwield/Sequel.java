@@ -30,6 +30,7 @@ public class Sequel extends AbstractDynamicCard {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         this.DAMAGE = 4;
         this.UPGRADE_PLUS_DMG = 2;
+        this.setSecondaryValues();
         this.tags.add(CardTags.STRIKE);
     }
 

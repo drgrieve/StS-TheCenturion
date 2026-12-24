@@ -199,6 +199,27 @@
                         "% bonus damage to #yBlock. The bonus can't exceed the enemy's #yBlock."
                 ]
         },
+        "centurion:RepelPower": {
+                "NAME": "Repel",
+                "DESCRIPTIONS": [
+                        "Whenever your #yArtifact blocks a debuff, gain #b",
+                        " #yBlock and deal #b",
+                        " damage to ALL enemies."
+                ]
+        },
+        "centurion:RazorThornsPower": {
+                "NAME": "Razor Thorns",
+                "DESCRIPTIONS": [
+                        "Whenever your #yThorns damages an attacker, apply #b",
+                        " #yBleed."
+                ]
+        },
+        "centurion:TestudoPower": {
+                "NAME": "Testudo",
+                "DESCRIPTIONS": [
+                        "At the start of your turn, lose only half your #yBlock."
+                ]
+        },
         "centurion:CommonPower": {
                 "NAME": "Placeholder Power",
                 "DESCRIPTIONS": ["You applied #b", " keyword.", " keywords."]

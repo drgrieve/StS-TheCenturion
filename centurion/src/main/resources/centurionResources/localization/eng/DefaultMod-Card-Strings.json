@@ -363,6 +363,53 @@
     "NAME": "Warded Shield",
     "DESCRIPTION": "Gain !M! Artifact."
   },
+  "centurion:ShieldCharge": {
+    "NAME": "Shield Charge",
+    "DESCRIPTION": "Gain !B! Block. NL Deal !D! damage."
+  },
+  "centurion:BarbedStrike": {
+    "NAME": "Barbed Strike",
+    "DESCRIPTION": "Deal !D! damage. NL Gain !M! Thorns."
+  },
+  "centurion:ShieldWall": {
+    "NAME": "Shield Wall",
+    "DESCRIPTION": "Gain !B! Block."
+  },
+  "centurion:ShieldBash": {
+    "NAME": "Shield Bash",
+    "DESCRIPTION": "Deal damage equal to your Block. NL Apply !M! Weak.",
+    "EXTENDED_DESCRIPTION": [
+      " NL (Deals !D! damage)"
+    ]
+  },
+  "centurion:Repel": {
+    "NAME": "Repel",
+    "DESCRIPTION": "Whenever your Artifact blocks a debuff, gain !M! Block and deal !M! damage to ALL enemies."
+  },
+  "centurion:HoldTheLine": {
+    "NAME": "Hold the Line",
+    "DESCRIPTION": "Gain !B! Block. NL Block is not removed at the start of your next turn."
+  },
+  "centurion:BlessedShield": {
+    "NAME": "Blessed Shield",
+    "DESCRIPTION": "Gain !B! Block. NL Gain !M! Artifact."
+  },
+  "centurion:RazorThorns": {
+    "NAME": "Razor Thorns",
+    "DESCRIPTION": "Whenever your Thorns damages an attacker, apply !M! centurion:Bleed."
+  },
+  "centurion:Testudo": {
+    "NAME": "Testudo",
+    "DESCRIPTION": "At the start of your turn, lose only half your Block."
+  },
+  "centurion:IronMaiden": {
+    "NAME": "Iron Maiden",
+    "DESCRIPTION": "Double your Thorns. NL Exhaust."
+  },
+  "centurion:Sequel": {
+    "NAME": "Sequel",
+    "DESCRIPTION": "Deal !D! damage twice. NL centurion:Enhance this card. NL Shuffle this card into your draw pile."
+  },
   "centurion:SwordShieldStance": {
     "NAME": "Sword & Shield",
     "DESCRIPTION": "Innate. NL centurion:Equip a better shield: Tower, Spiked, or Warded. NL Purge.",

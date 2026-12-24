@@ -436,6 +436,8 @@ public class CenturionMod implements
         BaseMod.addCard(new TowerShield());
         BaseMod.addCard(new SpikedShield());
         BaseMod.addCard(new WardedShield());
+        // Registered so saved decks can load them; Centurion.getCardPool keeps them out of normal rewards.
+        for (com.megacrit.cardcrawl.cards.AbstractCard c : Centurion.allStancePools()) BaseMod.addCard(c);
 
         //Basic cards
         BaseMod.addCard(new Strike_Centurion());
