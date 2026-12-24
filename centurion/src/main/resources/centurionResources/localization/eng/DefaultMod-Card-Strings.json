@@ -180,8 +180,8 @@
   },
   "centurion:MassEnhance": {
     "NAME": "Mass Enhance",
-    "DESCRIPTION": "Enhance all your Strike and Shield cards. NL Exhaust.",
-    "UPGRADE_DESCRIPTION": "Enhance all your Strike and Shield cards. NL centurion:Exhaustive !stslib:ex!."
+    "DESCRIPTION": "centurion:Enhance all your Strike and centurion:Shield cards. NL Exhaust.",
+    "UPGRADE_DESCRIPTION": "centurion:Enhance all your Strike and centurion:Shield cards. NL centurion:Exhaustive !stslib:ex!."
   },
   "centurion:OpeningManeuver": {
     "NAME": "Opening Maneuver",
@@ -350,6 +350,18 @@
     "NAME": "Sword",
     "DESCRIPTION": "At the start of your turn, add 1 Quick Strike into your hand.",
     "UPGRADE_DESCRIPTION": "At the start of your turn, add 1 Upgraded Quick Strike into your hand."
+  },
+  "centurion:TowerShield": {
+    "NAME": "Tower Shield",
+    "DESCRIPTION": "Gain !M! Dexterity."
+  },
+  "centurion:SpikedShield": {
+    "NAME": "Spiked Shield",
+    "DESCRIPTION": "Gain !M! Thorns."
+  },
+  "centurion:WardedShield": {
+    "NAME": "Warded Shield",
+    "DESCRIPTION": "Gain !M! Artifact."
   },
   "centurion:SwordShieldStance": {
     "NAME": "Sword & Shield",

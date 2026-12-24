@@ -433,6 +433,9 @@ public class CenturionMod implements
         BaseMod.addCard(new Warhammer());
         BaseMod.addCard(new Sword());
         BaseMod.addCard(new SwordShieldStance());
+        BaseMod.addCard(new TowerShield());
+        BaseMod.addCard(new SpikedShield());
+        BaseMod.addCard(new WardedShield());
 
         //Basic cards
         BaseMod.addCard(new Strike_Centurion());

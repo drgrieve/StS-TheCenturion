@@ -29,6 +29,7 @@ public class QuickStrike extends AbstractDynamicCard {
         this.DAMAGE = 3;
         this.UPGRADE_PLUS_DMG = 3;
         this.setSecondaryValues();
+        this.tags.add(CardTags.STRIKE);
         this.exhaust = true;
     }
 

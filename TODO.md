@@ -65,6 +65,7 @@ The folder has no source images for them.
 
 ### Cards sharing art (check whether that's intended)
 
+- [ ] Spiked Shield and Warded Shield — placeholders reusing the Ready and Enhancing Shield art (`cards/powers/`)
 - [ ] Heavy Blow and Stagger — identical image file
 - [ ] Draw 1000 and Power Up — look the same
 - [ ] Doom, Gloom, Gloom and Doom, Focus — all use the slime art (fine for the tokens, maybe not Focus)
@@ -101,9 +102,7 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 ## Unfinished features
 
 - [ ] Iron Helm ranks 7 and 10+ have no rank reward (design: rank 7 = Companion or Might/Magic, rank 10 = Brawn or Brain).
-- [ ] Sword & Shield stance is a stub: `SwordShieldStance.use` just gives 3 Razor. The card text promises a choice of
-  Tower / Spiked / Warded shield (design: +2|3 Dex, +3|5 Thorns, +1|2 Artifact), and none of those cards exist.
-  The S&S stance card pool in `Centurion.getStanceCardPool` is empty.
+- [ ] Sword & Shield stance card pool is empty (`Centurion.getStanceCardPool`).
 - [ ] Two-Handed stance pool has only Knock Back and Heavy Blow.
 - [ ] Punch Bag quest reward is a plain Shield (`PunchBagPower`, "TODO new UltimateShield()").
 - [ ] Rank Up card is unfinished: all three modal options give another Rank Up, strings are hard-coded. Finish or remove.
@@ -116,10 +115,10 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] Beat Down / Punch Bag reward lets you pick any Strike-tagged card (e.g. Opportune Strike), not just a basic Strike.
   Punch Bag probably should pick a Shield/Defend.
 - [ ] Bring It On counts dying and half-dead monsters (checks `isDead`/`escaped`; use `isDeadOrEscaped()` and `halfDead`).
-- [ ] Razor makes a sound on every Attack (`RazorPower.onAttack` / `onAfterUseCard` use `flash()`; use `flashWithoutSound()`).
 
 ## To test
 
+- [ ] Sword & Shield: play it and its upgrade, pick each of the Tower, Spiked and Warded shields, and check the values and art.
 - [ ] Repeating Strike played via Blade Storm: does the doubling count the copies correctly?
 - [ ] Prepared: old note says "1 less block on upgrade". Code is 2 Block, 5 upgraded, Filter = Block gained. Check in game or decide.
 

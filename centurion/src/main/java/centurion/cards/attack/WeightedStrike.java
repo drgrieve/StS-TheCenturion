@@ -34,6 +34,7 @@ public class WeightedStrike extends AbstractHeavyCard {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET, HEAVY, HEAVY_UPGRADE_PLUS);
         this.DAMAGE = 6;
         this.setSecondaryValues();
+        this.tags.add(CardTags.STRIKE);
     }
 
     public void use(AbstractPlayer p, AbstractMonster m) {

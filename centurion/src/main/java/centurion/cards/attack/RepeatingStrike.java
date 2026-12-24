@@ -33,6 +33,7 @@ public class RepeatingStrike extends AbstractDynamicCard {
         this.DAMAGE = 3;
         this.UPGRADE_PLUS_DMG = 3;
         this.setSecondaryValues();
+        this.tags.add(CardTags.STRIKE);
         AlwaysRetainField.alwaysRetain.set(this, true);
     }
 

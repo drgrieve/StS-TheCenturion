@@ -67,7 +67,7 @@ public class RazorPower extends AbstractDefaultPower {
     @Override
     public void onAttack(DamageInfo info, int damageAmount, AbstractCreature target) {
         if (damageAmount > 0 && this.amount > 0 && target != this.owner && info.type == DamageInfo.DamageType.NORMAL) {
-            this.flash();
+            this.flashWithoutSound(); // the sound is only for Razor going down
             AbstractDungeon.actionManager.addToTop(new ApplyPowerAction(target, this.owner, new BleedPower(target, this.owner, calculateBleed()), calculateBleed(), true));
         }
     }
@@ -75,7 +75,7 @@ public class RazorPower extends AbstractDefaultPower {
     @Override
     public void onAfterUseCard(AbstractCard card, UseCardAction action) {
         if (card.type == AbstractCard.CardType.ATTACK && this.amount > 0) {
-            this.flash();
+            // ApplyPowerAction flashes the power (with sound) itself, so flashing here would play it twice.
             AbstractDungeon.actionManager.addToTop(new ApplyPowerAction(this.owner, this.owner, new RazorPower(this.owner, -1), -1));
 
             if (card.cardID == BleedOut.ID) {
@@ -91,6 +91,7 @@ public class RazorPower extends AbstractDefaultPower {
     public void atEndOfTurn(boolean isPlayer) {
         if (isPlayer) {
             if (this.amount <= 1) {
+                if (this.amount == 1) this.flash(); // removing a power is silent, but the count still goes down
                 AbstractDungeon.actionManager.addToTop(new RemoveSpecificPowerAction(this.owner, this.owner, POWER_ID));
             } else  {
                 AbstractDungeon.actionManager.addToTop(new ApplyPowerAction(this.owner, this.owner, new RazorPower(this.owner, -1), -1));

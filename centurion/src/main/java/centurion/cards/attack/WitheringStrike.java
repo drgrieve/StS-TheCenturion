@@ -31,6 +31,7 @@ public class WitheringStrike extends AbstractDynamicCard {
         this.DAMAGE = 10;
         this.UPGRADE_PLUS_DMG = 2;
         this.setSecondaryValues();
+        this.tags.add(CardTags.STRIKE);
     }
 
     @Override

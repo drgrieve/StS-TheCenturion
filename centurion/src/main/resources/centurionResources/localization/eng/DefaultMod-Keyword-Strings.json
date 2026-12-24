@@ -15,6 +15,12 @@
   },
   {
     "NAMES": [
+      "shield"
+    ],
+    "DESCRIPTION": "Any card with the word \"Shield\" in its name."
+  },
+  {
+    "NAMES": [
       "quest"
     ],
     "DESCRIPTION": "A quest is innate and can be accomplished over many combats."
