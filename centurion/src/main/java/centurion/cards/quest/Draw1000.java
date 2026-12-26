@@ -1,8 +1,8 @@
 package centurion.cards.quest;
 
 import centurion.actions.MoveCardsAction;
-import centurion.cards.AbstractDynamicCard;
 import centurion.cards.IsInnateCard;
+import centurion.cards.skill.Burst;
 import centurion.characters.Centurion;
 import centurion.powers.Draw1000Power;
 import centurion.powers.ReminiscePower;
@@ -16,7 +16,7 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 
 import static centurion.CenturionMod.makeCardPath;
 
-public class Draw1000 extends AbstractDynamicCard {
+public class Draw1000 extends AbstractQuestCard {
 
     public static final String ID = centurion.CenturionMod.makeID(Draw1000.class.getSimpleName());
 
@@ -31,24 +31,17 @@ public class Draw1000 extends AbstractDynamicCard {
 
     public Draw1000() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
-        this.MAGIC_NUMBER = 1000;
-        this.UPGRADE_PLUS_MAGIC_NUMBER = -250;
+        this.MAGIC_NUMBER = 999; // four digits do not fit the card
+        this.UPGRADE_PLUS_MAGIC_NUMBER = -249;
         this.setSecondaryValues();
         this.isInnate = true;
+        this.cardsToPreview = new Burst();
+        this.cardsToPreview.upgrade(); // the reward is an upgraded Burst
     }
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new Draw1000Power(p, this.baseMagicNumber), this.baseMagicNumber));
-    }
-
-    @Override
-    public void upgrade() {
-        if (!upgraded) {
-            upgradeName();
-            upgradeMagicNumber(UPGRADE_PLUS_MAGIC_NUMBER);
-            initializeDescription();
-        }    
     }
 
     @Override

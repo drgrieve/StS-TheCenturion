@@ -25,7 +25,7 @@ public class BeatDownPower extends AbstractDefaultPower {
     public BeatDownPower(AbstractCreature owner, int amount) {
         this.initializePower(POWER_ID, PowerType.BUFF, owner, amount);
         this.updateDescription();
-        this.loadImages();
+        this.loadImages("Quest");
     }
 
     @Override

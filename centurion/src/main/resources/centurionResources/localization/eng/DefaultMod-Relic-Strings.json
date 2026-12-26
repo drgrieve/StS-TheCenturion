@@ -11,12 +11,14 @@
     "NAME": "Iron Helm",
     "FLAVOR": "Intermixed thoughts of blood and power whisper unbidden.",
     "DESCRIPTIONS": [
-      "Defeat enemies to gain #ycenturion:XP. NL Gain #b10 #ycenturion:XP to gain a #ycenturion:Rank_Up reward. NL Your current Rank is #b",
+      "Defeat enemies to gain #ycenturion:XP. NL Gain #b",
       "Rank Up - Health or Power",
       "Rank Up - Choose a stance",
       "Rank Up - Get a boost",
       "Rank Up - Get healthy",
-      "Rank Up - Choose a quest"
+      "Rank Up - Choose a quest",
+      " #ycenturion:XP to gain a #ycenturion:Rank_Up reward. NL Your current Rank is #b",
+      "Rank Up - Recruit a companion"
     ]
   },
   "centurion:StrengthUpRelic": {
@@ -25,6 +27,54 @@
     "DESCRIPTIONS": [
       "Gain #b",
       " Strength"
+    ]
+  },
+  "centurion:ColosseumRelic": {
+    "NAME": "Colosseum",
+    "FLAVOR": "The crowd wants blood. It is not particular about whose.",
+    "DESCRIPTIONS": [
+      "Gain [E] at the start of your turn. NL At the start of each combat, shuffle #b",
+      " #yVoids into your draw pile."
+    ]
+  },
+  "centurion:PhaleraeRelic": {
+    "NAME": "Phalerae",
+    "FLAVOR": "Medals worn over the armor, so that everyone can count them.",
+    "DESCRIPTIONS": [
+      "Your #yIron #yHelm needs only #b",
+      " #ycenturion:XP for each Rank, instead of #b",
+      "."
+    ]
+  },
+  "centurion:IronGauntletRelic": {
+    "NAME": "Iron Gauntlet",
+    "FLAVOR": "It takes two hands to swing, and one to finish.",
+    "DESCRIPTIONS": [
+      "Whenever a non-Minion enemy dies, heal #b",
+      " HP."
+    ]
+  },
+  "centurion:BronzePauldronRelic": {
+    "NAME": "Bronze Pauldron",
+    "FLAVOR": "Dented on one side only.",
+    "DESCRIPTIONS": [
+      "Every time you play #b",
+      " #ySkills, draw #b1 card."
+    ]
+  },
+  "centurion:IronGreavesRelic": {
+    "NAME": "Iron Greaves",
+    "FLAVOR": "Always one step ahead.",
+    "DESCRIPTIONS": [
+      "Every time you play #b",
+      " #yAttacks, draw #b1 card."
+    ]
+  },
+  "centurion:BattleStandardRelic": {
+    "NAME": "Battle Standard",
+    "FLAVOR": "Where it is planted, the line holds.",
+    "DESCRIPTIONS": [
+      "The first #yInnate card costing #b1 or more that you play each turn costs #b1 less."
     ]
   },
   "centurion:BottledPlaceholderRelic": {

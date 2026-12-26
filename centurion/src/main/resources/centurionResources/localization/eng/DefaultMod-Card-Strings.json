@@ -409,6 +409,29 @@
     "NAME": "Sequel",
     "DESCRIPTION": "Deal !D! damage twice. NL centurion:Enhance this card. NL Shuffle this card into your draw pile."
   },
+  "centurion:Recruit": {
+    "NAME": "Recruit",
+    "DESCRIPTION": "Innate. NL Choose a companion: Mystic, Wizard, or Chosen. NL Purge.",
+    "UPGRADE_DESCRIPTION": "Innate. NL Choose an Upgraded companion: Mystic+, Wizard+, or Chosen+. NL Purge.",
+    "EXTENDED_DESCRIPTION": [
+      "Recruit a companion to fight beside you"
+    ]
+  },
+  "centurion:RecruitMystic": {
+    "NAME": "Mystic",
+    "DESCRIPTION": "Each turn, randomly: NL Heal 4 HP (then 1 less). NL Gain 1 Strength. NL Deal 4 damage, apply 1 Weak.",
+    "UPGRADE_DESCRIPTION": "Each turn, randomly: NL Heal 5 HP (then 1 less). NL Gain 2 Strength. NL Deal 6 damage, apply 1 Weak."
+  },
+  "centurion:RecruitWizard": {
+    "NAME": "Wizard",
+    "DESCRIPTION": "Alternates each turn: NL Add 2 damage to Blast. NL Blast a random enemy for 10 damage.",
+    "UPGRADE_DESCRIPTION": "Alternates each turn: NL Add 4 damage to Blast. NL Blast a random enemy for 10 damage."
+  },
+  "centurion:RecruitChosen": {
+    "NAME": "Chosen",
+    "DESCRIPTION": "Each turn, in order: NL Deal 4 damage, apply 1 Vulnerable. NL Apply 1 Weak to ALL. NL Deal 8 damage.",
+    "UPGRADE_DESCRIPTION": "Each turn, in order: NL Deal 6 damage, apply 1 Vulnerable. NL Apply 2 Weak to ALL. NL Deal 12 damage."
+  },
   "centurion:SwordShieldStance": {
     "NAME": "Sword & Shield",
     "DESCRIPTION": "Innate. NL centurion:Equip a better shield: Tower, Spiked, or Warded. NL Purge.",
@@ -527,6 +550,14 @@
   "centurion:WhirlingBlade": {
     "NAME": "Whirling Blade",
     "DESCRIPTION": "Whenever you play an Attack this turn, draw a card."
+  },
+  "centurion:PunchBag": {
+    "NAME": "Punch Bag",
+    "DESCRIPTION": "centurion:Quest: Block !M! damage. NL centurion:Reward: Transform a centurion:Shield card into an Ultimate Shield. Upgrades are preserved."
+  },
+  "centurion:UltimateShield": {
+    "NAME": "Ultimate Shield",
+    "DESCRIPTION": "Gain !B! Block. NL Draw a card. NL Exhaust."
   },
   "centurion:UltimateStrike": {
     "NAME": "Ultimate Strike",

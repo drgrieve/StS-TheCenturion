@@ -1,6 +1,5 @@
 package centurion.cards.quest;
 
-import centurion.cards.AbstractDynamicCard;
 import centurion.characters.Centurion;
 import centurion.powers.BloodDrivePower;
 import centurion.powers.Draw1000Power;
@@ -12,7 +11,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 import static centurion.CenturionMod.makeCardPath;
 
-public class BloodDrive extends AbstractDynamicCard {
+public class BloodDrive extends AbstractQuestCard {
 
     public static final String ID = centurion.CenturionMod.makeID(BloodDrive.class.getSimpleName());
 
@@ -36,15 +35,6 @@ public class BloodDrive extends AbstractDynamicCard {
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new BloodDrivePower(p, this.baseMagicNumber), this.baseMagicNumber));
-    }
-
-    @Override
-    public void upgrade() {
-        if (!upgraded) {
-            upgradeName();
-            upgradeMagicNumber(UPGRADE_PLUS_MAGIC_NUMBER);
-            initializeDescription();
-        }    
     }
 
     @Override

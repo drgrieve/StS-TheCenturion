@@ -1,6 +1,6 @@
 package centurion.cards.quest;
 
-import centurion.cards.AbstractDynamicCard;
+import centurion.cards.UltimateShield;
 import centurion.characters.Centurion;
 import centurion.powers.PunchBagPower;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
@@ -11,7 +11,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 import static centurion.CenturionMod.makeCardPath;
 
-public class PunchBag extends AbstractDynamicCard {
+public class PunchBag extends AbstractQuestCard {
 
     public static final String ID = centurion.CenturionMod.makeID(PunchBag.class.getSimpleName());
 
@@ -26,19 +26,16 @@ public class PunchBag extends AbstractDynamicCard {
 
     public PunchBag() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
-        this.MAGIC_NUMBER = 1000;
+        this.MAGIC_NUMBER = 750;
+        this.UPGRADE_PLUS_MAGIC_NUMBER = -250;
         this.setSecondaryValues();
         this.isInnate = true;
+        this.cardsToPreview = new UltimateShield();
     }
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new PunchBagPower(p, this.magicNumber), this.magicNumber));
-    }
-
-    @Override
-    public void upgrade() {
-        this.defaultUpgrade();
+        AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new PunchBagPower(p, this.baseMagicNumber), this.baseMagicNumber));
     }
 
     @Override

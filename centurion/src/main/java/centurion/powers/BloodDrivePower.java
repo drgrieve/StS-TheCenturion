@@ -17,7 +17,7 @@ public class BloodDrivePower extends AbstractDefaultPower {
     public BloodDrivePower(AbstractCreature owner, int amount) {
         this.initializePower(POWER_ID, PowerType.BUFF, owner, amount);
         this.updateDescription();
-        this.loadImages();
+        this.loadImages("Quest");
     }
 
     public void onBleed(int damageAmount) {

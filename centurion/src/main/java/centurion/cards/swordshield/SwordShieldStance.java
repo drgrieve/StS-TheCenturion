@@ -29,6 +29,7 @@ public class SwordShieldStance extends AbstractDynamicCard {
         this.isInnate = true;
         this.purgeOnUse = true;
         SoulboundField.soulbound.set(this, true);
+        this.setCyclingPreviews(new TowerShield(), new SpikedShield(), new WardedShield());
     }
 
     // Actions the card should do.
@@ -44,7 +45,10 @@ public class SwordShieldStance extends AbstractDynamicCard {
 
     // Upgraded stats.
     @Override
-    public void upgrade() { this.defaultUpgrade(); }
+    public void upgrade() {
+        if (!this.upgraded) this.upgradeCyclingPreviews();
+        this.defaultUpgrade();
+    }
 
     @Override
     public AbstractCard makeCopy()

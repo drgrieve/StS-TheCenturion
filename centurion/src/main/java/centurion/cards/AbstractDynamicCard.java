@@ -1,5 +1,6 @@
 package centurion.cards;
 
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.evacipated.cardcrawl.mod.stslib.variables.ExhaustiveVariable;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -72,6 +73,36 @@ public abstract class AbstractDynamicCard extends AbstractCenturionCard {
             initializeDescription();
         }
 
+    }
+
+    private static final long PREVIEW_MILLIS = 1500;
+    private AbstractCard[] cyclingPreviews;
+
+    // Previews a choice of cards one at a time: three side by side run off the left of the upgrade screen
+    protected void setCyclingPreviews(AbstractCard... cards) {
+        this.cyclingPreviews = cards;
+        this.cardsToPreview = cards[0];
+    }
+
+    protected void upgradeCyclingPreviews() {
+        for (AbstractCard c : cyclingPreviews) c.upgrade();
+    }
+
+    private void cyclePreview() {
+        if (cyclingPreviews != null)
+            this.cardsToPreview = cyclingPreviews[(int) (System.currentTimeMillis() / PREVIEW_MILLIS % cyclingPreviews.length)];
+    }
+
+    @Override
+    public void renderCardPreview(SpriteBatch sb) {
+        this.cyclePreview();
+        super.renderCardPreview(sb);
+    }
+
+    @Override
+    public void renderCardPreviewInSingleView(SpriteBatch sb) {
+        this.cyclePreview();
+        super.renderCardPreviewInSingleView(sb);
     }
 
     public static String makeImageName(AbstractCard.CardType type, String className) {

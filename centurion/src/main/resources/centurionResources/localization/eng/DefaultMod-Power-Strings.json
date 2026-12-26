@@ -176,6 +176,13 @@
                         " #yAttack cards you play each turn are played twice."
                 ]
         },
+        "centurion:PunchBagPower": {
+                "NAME": "Punch Bag",
+                "DESCRIPTIONS": [
+                        "Block #b",
+                        " damage to complete the #yQuest."
+                ]
+        },
         "centurion:QuickStrikePower": {
                 "NAME": "Quick Strike",
                 "DESCRIPTIONS": [
@@ -210,6 +217,50 @@
                 "NAME": "Testudo",
                 "DESCRIPTIONS": [
                         "At the start of your turn, lose only half your #yBlock."
+                ]
+        },
+        "centurion:MysticPower": {
+                "NAME": "Mystic",
+                "DESCRIPTIONS": [
+                        "At the end of your turn, the Mystic heals you, gives you both #yStrength, or attacks.",
+                        "Heal",
+                        "Inspire",
+                        "Smite",
+                        "At the end of your turn, heals you for #b",
+                        " HP. Heals #b1 less each time.",
+                        "At the end of your turn, you both gain #b",
+                        " #yStrength.",
+                        "At the end of your turn, deals #b",
+                        " damage to a random enemy and applies #b",
+                        " #yWeak."
+                ]
+        },
+        "centurion:WizardPower": {
+                "NAME": "Wizard",
+                "DESCRIPTIONS": [
+                        "At the end of your turn, the Wizard charges up or blasts a random enemy.",
+                        "Charging",
+                        "Ultimate Blast",
+                        "At the end of your turn, deals #b",
+                        " damage to a random enemy.",
+                        "At the end of your turn, adds #b",
+                        " damage to Ultimate Blast for the rest of combat. It now deals #b",
+                        "."
+                ]
+        },
+        "centurion:ChosenPower": {
+                "NAME": "Chosen",
+                "DESCRIPTIONS": [
+                        "At the end of your turn, the Chosen uses Debilitate, Drain, or Zap, in that order.",
+                        "Debilitate",
+                        "Drain",
+                        "Zap",
+                        "At the end of your turn, deals #b",
+                        " damage to a random enemy and applies #b",
+                        " #yVulnerable.",
+                        "At the end of your turn, applies #b",
+                        " #yWeak to ALL enemies.",
+                        " damage to a random enemy."
                 ]
         },
         "centurion:CommonPower": {

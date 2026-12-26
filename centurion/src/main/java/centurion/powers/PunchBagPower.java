@@ -2,13 +2,13 @@ package centurion.powers;
 
 import centurion.actions.ChooseCardsAction;
 import centurion.cards.CardHasTag;
-import centurion.cards.UltimateStrike;
+import centurion.cards.UltimateShield;
 import centurion.cards.quest.PunchBag;
-import centurion.cards.skill.Shield;
+import centurion.tags.CustomTags;
+import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.CardGroup;
-import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.Settings;
@@ -26,28 +26,29 @@ public class PunchBagPower extends AbstractDefaultPower {
     public PunchBagPower(AbstractCreature owner, int amount) {
         this.initializePower(POWER_ID, PowerType.BUFF, owner, amount);
         this.updateDescription();
-        this.loadImages();
+        this.loadImages("Quest");
     }
 
-    @Override
-    public void onAttack(DamageInfo info, int damageAmount, AbstractCreature target) {
+    // Called by PunchBagBlockedDamagePatch.
+    public void onDamageBlocked(int blocked) {
+        if (this.amount <= 0) return; // already completed, waiting to be removed
+        this.flashWithoutSound();
+        this.amount = Math.max(0, this.amount - blocked);
+        this.updateDescription();
 
-        //TODO
-        if (info.base > 0 && this.amount > 0 && target != this.owner && info.type == DamageInfo.DamageType.NORMAL) {
-            this.flashWithoutSound();
-            this.amount-=info.base;
-
-            if (this.amount <= 0) {
-                this.amount = 0;
-                AbstractDungeon.actionManager.addToBottom(new ChooseCardsAction(
-                    AbstractDungeon.player.masterDeck,
-                    new CardHasTag(AbstractCard.CardTags.STRIKE),
-                    1,
-                    new MyCallback(this)
-                ));
-            }
-            adjustMasterQuestCard(PunchBag.ID, this.amount);
+        if (this.amount == 0) {
+            ChooseCardsAction choose = new ChooseCardsAction(
+                AbstractDungeon.player.masterDeck,
+                new CardHasTag(CustomTags.SHIELD),
+                1,
+                new MyCallback()
+            );
+            // If Thorns kills the last enemy on this hit, only DAMAGE actions stay in the queue.
+            choose.actionType = AbstractGameAction.ActionType.DAMAGE;
+            AbstractDungeon.actionManager.addToBottom(choose);
+            AbstractDungeon.actionManager.addToBottom(new RemoveSpecificPowerAction(this.owner, this.owner, POWER_ID));
         }
+        adjustMasterQuestCard(PunchBag.ID, this.amount);
     }
 
     public void stackPower(int stackAmount) {
@@ -57,41 +58,40 @@ public class PunchBagPower extends AbstractDefaultPower {
         this.description = DESCRIPTIONS[0] + this.amount + DESCRIPTIONS[1];
     }
 
-    private class MyCallback implements Consumer<List<AbstractCard>> {
-
-        private AbstractDefaultPower power;
-
-        public MyCallback(AbstractDefaultPower power) {
-            this.power = power;
-        }
+    private static class MyCallback implements Consumer<List<AbstractCard>> {
 
         @Override
         public void accept(List<AbstractCard> cards) {
-            if (cards.size() > 0)
-            {
-                AbstractPlayer p = AbstractDungeon.player;
-                AbstractCard c = cards.get(0);
+            if (cards.isEmpty()) return;
 
-                AbstractCard reward = new Shield(); //TODO new UltimateShield();
-                if (c.upgraded) reward.upgrade();
+            AbstractPlayer p = AbstractDungeon.player;
+            AbstractCard c = cards.get(0);
+            AbstractCard reward = new UltimateShield();
+            if (c.upgraded) reward.upgrade();
 
-                replaceCardIfFound(c, reward, p.drawPile, p.exhaustPile, p.discardPile, p.hand);
+            replaceCombatCopy(c, reward, p.drawPile, p.exhaustPile, p.discardPile, p.hand);
 
-                AbstractDungeon.effectList.add(new PurgeCardEffect(c));
-                p.masterDeck.removeCard(c);
-
-                AbstractDungeon.effectList.add(new ShowCardAndObtainEffect(reward, Settings.WIDTH / 2.0F, Settings.HEIGHT / 2.0F));
-                AbstractDungeon.actionManager.addToBottom(new RemoveSpecificPowerAction(power.owner, power.owner, power.ID));
-            }
+            AbstractDungeon.effectList.add(new PurgeCardEffect(c));
+            p.masterDeck.removeCard(c);
+            AbstractDungeon.effectList.add(new ShowCardAndObtainEffect(reward, Settings.WIDTH / 2.0F, Settings.HEIGHT / 2.0F));
         }
 
-        private void replaceCardIfFound(AbstractCard find, AbstractCard replace, CardGroup... piles) {
-            for(CardGroup pile: piles) {
-                AbstractCard c = pile.getSpecificCard(find);
-                if (c != null) {
-                    pile.removeCard(c);
-                    pile.addToRandomSpot(replace);
-                    break;
+        // Cards in combat are copies of the deck's cards that share their uuid.
+        private void replaceCombatCopy(AbstractCard deckCard, AbstractCard reward, CardGroup... piles) {
+            for (CardGroup pile : piles) {
+                for (AbstractCard c : pile.group) {
+                    if (c.uuid.equals(deckCard.uuid)) {
+                        pile.removeCard(c);
+                        AbstractCard copy = reward.makeSameInstanceOf();
+                        if (pile == AbstractDungeon.player.hand) {
+                            pile.addToHand(copy);
+                            pile.refreshHandLayout();
+                            pile.applyPowers();
+                        } else {
+                            pile.addToRandomSpot(copy);
+                        }
+                        return;
+                    }
                 }
             }
         }

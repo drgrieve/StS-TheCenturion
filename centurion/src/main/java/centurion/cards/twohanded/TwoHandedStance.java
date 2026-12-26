@@ -34,6 +34,7 @@ public class TwoHandedStance extends AbstractDynamicCard {
         this.isInnate = true;
         this.purgeOnUse = true;
         SoulboundField.soulbound.set(this, true);
+        this.setCyclingPreviews(new Greatsword(), new BattleAxe(), new Warhammer());
     }
 
     // Actions the card should do.
@@ -49,7 +50,10 @@ public class TwoHandedStance extends AbstractDynamicCard {
 
     // Upgraded stats.
     @Override
-    public void upgrade() { this.defaultUpgrade(); }
+    public void upgrade() {
+        if (!this.upgraded) this.upgradeCyclingPreviews();
+        this.defaultUpgrade();
+    }
 
     @Override
     public AbstractCard makeCopy()

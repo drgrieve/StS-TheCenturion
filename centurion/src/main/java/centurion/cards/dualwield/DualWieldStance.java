@@ -30,6 +30,7 @@ public class DualWieldStance extends AbstractDynamicCard {
         this.isInnate = true;
         this.purgeOnUse = true;
         SoulboundField.soulbound.set(this, true);
+        this.setCyclingPreviews(new Sword(), new Dagger(), new Mace());
     }
 
     @Override
@@ -43,7 +44,10 @@ public class DualWieldStance extends AbstractDynamicCard {
     }
 
     @Override
-    public void upgrade() { this.defaultUpgrade(); }
+    public void upgrade() {
+        if (!this.upgraded) this.upgradeCyclingPreviews();
+        this.defaultUpgrade();
+    }
 
     @Override
     public AbstractCard makeCopy()

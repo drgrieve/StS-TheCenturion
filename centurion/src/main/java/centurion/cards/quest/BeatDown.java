@@ -1,6 +1,6 @@
 package centurion.cards.quest;
 
-import centurion.cards.AbstractDynamicCard;
+import centurion.cards.UltimateStrike;
 import centurion.characters.Centurion;
 import centurion.powers.BeatDownPower;
 import centurion.powers.Draw1000Power;
@@ -12,7 +12,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 
 import static centurion.CenturionMod.makeCardPath;
 
-public class BeatDown extends AbstractDynamicCard {
+public class BeatDown extends AbstractQuestCard {
 
     public static final String ID = centurion.CenturionMod.makeID(BeatDown.class.getSimpleName());
 
@@ -27,24 +27,16 @@ public class BeatDown extends AbstractDynamicCard {
 
     public BeatDown() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
-        this.MAGIC_NUMBER = 1000;
-        this.UPGRADE_PLUS_MAGIC_NUMBER = -250;
+        this.MAGIC_NUMBER = 999; // four digits do not fit the card
+        this.UPGRADE_PLUS_MAGIC_NUMBER = -249;
         this.setSecondaryValues();
         this.isInnate = true;
+        this.cardsToPreview = new UltimateStrike();
     }
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
         AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(p, p, new BeatDownPower(p, this.baseMagicNumber), this.baseMagicNumber));
-    }
-
-    @Override
-    public void upgrade() {
-        if (!upgraded) {
-            upgradeName();
-            upgradeMagicNumber(UPGRADE_PLUS_MAGIC_NUMBER);
-            initializeDescription();
-        }    
     }
 
     @Override

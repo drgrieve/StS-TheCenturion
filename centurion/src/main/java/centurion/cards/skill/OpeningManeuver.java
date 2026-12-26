@@ -23,6 +23,9 @@ public class OpeningManeuver extends AbstractDynamicCard {
 
     private static final int COST = 1;
 
+    private final Strike_Centurion strikePreview = new Strike_Centurion();
+    private final Shield shieldPreview = new Shield();
+
     public OpeningManeuver() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
         this.MAGIC_NUMBER = 3;
@@ -30,6 +33,9 @@ public class OpeningManeuver extends AbstractDynamicCard {
         this.setSecondaryValues();
         this.isInnate = true;
         this.exhaust = true;
+        strikePreview.enhance(MAGIC_NUMBER);
+        shieldPreview.enhance(MAGIC_NUMBER);
+        this.setCyclingPreviews(strikePreview, shieldPreview);
     }
 
     // Actions the card should do.
@@ -48,6 +54,10 @@ public class OpeningManeuver extends AbstractDynamicCard {
 
     @Override
     public void upgrade() {
+        if (!this.upgraded) {
+            strikePreview.enhance(UPGRADE_PLUS_MAGIC_NUMBER);
+            shieldPreview.enhance(UPGRADE_PLUS_MAGIC_NUMBER);
+        }
         this.defaultUpgrade();
     }
 

@@ -22,7 +22,7 @@ public class Draw1000Power extends AbstractDefaultPower {
     public Draw1000Power(AbstractCreature owner, int amount) {
         this.initializePower(POWER_ID, PowerType.BUFF, owner, amount);
         this.updateDescription();
-        this.loadImages();
+        this.loadImages("Quest");
     }
 
     public void onCardDraw(AbstractCard card) {

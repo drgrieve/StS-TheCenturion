@@ -23,6 +23,8 @@ import com.megacrit.cardcrawl.helpers.CardLibrary;
 import com.megacrit.cardcrawl.helpers.FontHelper;
 import com.megacrit.cardcrawl.helpers.ScreenShake;
 import com.megacrit.cardcrawl.localization.CharacterStrings;
+import com.megacrit.cardcrawl.powers.AbstractPower;
+import com.megacrit.cardcrawl.rooms.RestRoom;
 import com.megacrit.cardcrawl.screens.CharSelectInfo;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import org.apache.logging.log4j.LogManager;
@@ -31,6 +33,8 @@ import centurion.cards.skill.*;
 import centurion.cards.twohanded.*;
 import centurion.cards.dualwield.*;
 import centurion.cards.swordshield.*;
+import centurion.companions.AbstractCompanion;
+import centurion.powers.CompanionPower;
 import centurion.relics.IronHelmRelic;
 
 import java.util.ArrayList;
@@ -157,6 +161,30 @@ public class Centurion extends CustomPlayer {
         flipHorizontal = !flipHorizontal;
         super.renderPlayerImage(sb);
         flipHorizontal = !flipHorizontal;
+    }
+
+    // Companions stand behind the player, so they are drawn first.
+    @Override
+    public void render(SpriteBatch sb) {
+        if (!(AbstractDungeon.getCurrRoom() instanceof RestRoom)) {
+            for (AbstractCompanion c : getCompanions()) c.render(sb);
+        }
+        super.render(sb);
+    }
+
+    @Override
+    public void update() {
+        super.update();
+        int index = 0;
+        for (AbstractCompanion c : getCompanions()) c.update(index++);
+    }
+
+    private ArrayList<AbstractCompanion> getCompanions() {
+        ArrayList<AbstractCompanion> companions = new ArrayList<>();
+        for (AbstractPower p : this.powers) {
+            if (p instanceof CompanionPower) companions.add(((CompanionPower) p).companion);
+        }
+        return companions;
     }
 
     // Same reaction as the monster version: play "Hit" when struck by something other than thorns.
@@ -332,6 +360,10 @@ public class Centurion extends CustomPlayer {
         else if (masterDeck.findCardById(DualWieldStance.ID) != null) stance = StanceType.DualWield;
         else if (masterDeck.findCardById(SwordShieldStance.ID) != null) stance = StanceType.SwordShield;
         return stance;
+    }
+
+    public static boolean playerHasStance(StanceType stance) {
+        return AbstractDungeon.player instanceof Centurion && ((Centurion) AbstractDungeon.player).getStanceType() == stance;
     }
 
     public enum StanceType {

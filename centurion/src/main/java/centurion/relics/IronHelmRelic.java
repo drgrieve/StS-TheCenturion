@@ -2,6 +2,7 @@ package centurion.relics;
 
 import basemod.abstracts.CustomRelic;
 import basemod.abstracts.CustomSavable;
+import centurion.cards.companion.Recruit;
 import centurion.cards.dualwield.*;
 import centurion.cards.quest.*;
 import centurion.cards.swordshield.*;
@@ -35,6 +36,8 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
     public static final String ID = centurion.CenturionMod.makeID(IronHelmRelic.class.getSimpleName());
     private static final Texture IMG = TextureLoader.getTexture(makeRelicPath(IronHelmRelic.class.getSimpleName() + ".png"));
 
+    public static final int XP_PER_RANK = 10;
+
     private int experienceToGainThisFight = 0;
     private int currentRank = 0;
 
@@ -48,6 +51,7 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
 
     @Override
     public void atBattleStart() {
+        updateTips();
         AbstractMonster.EnemyType enemyType = AbstractMonster.EnemyType.NORMAL;
 
         if (AbstractDungeon.getCurrRoom() instanceof MonsterRoom) {
@@ -60,7 +64,7 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
         for (AbstractMonster m : AbstractDungeon.getMonsters().monsters) {
             experienceToGainThisFight = Math.max(experienceToGainThisFight, getXPForEnemyType(m.type));
         }
-        if (experienceToGainThisFight + counter >= 10) {
+        if (experienceToGainThisFight + counter >= getXPPerRank()) {
             flash();
             AbstractDungeon.actionManager.addToTop(new RelicAboveCreatureAction(AbstractDungeon.player, this));
         }
@@ -76,6 +80,11 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
         return 0;
     }
 
+    public static int getXPPerRank() {
+        boolean reduced = AbstractDungeon.player != null && AbstractDungeon.player.hasRelic(PhaleraeRelic.ID);
+        return reduced ? PhaleraeRelic.XP_PER_RANK : XP_PER_RANK;
+    }
+
     public void onTrigger() {
 
         AbstractPlayer p = AbstractDungeon.player;
@@ -83,14 +92,15 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
         Centurion.StanceType stance = ((Centurion)p).getStanceType();
 
         this.counter = this.counter + this.experienceToGainThisFight;
-        if (counter >= 10) {
-            counter = counter - 10;
+        int rewardIndex = 0; // rank rewards go above the normal ones, lowest rank first
+        // With Phalerae one boss can be worth two ranks.
+        while (counter >= getXPPerRank()) {
+            counter = counter - getXPPerRank();
             this.currentRank++;
 
             RewardItem defaultAward = new RewardItem();
             defaultAward.text = DESCRIPTIONS[1];
             addCardsToReward(defaultAward, new LightHeal(), new PowerUp());
-            AbstractDungeon.getCurrRoom().rewards.add(0, defaultAward);
 
             RewardItem newRankAward = new RewardItem();
             // new RewardItem() rolls a normal card reward; start empty so ranks with no reward add nothing.
@@ -112,12 +122,16 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
             } else if (this.currentRank == 4) {
                 newRankAward.text = DESCRIPTIONS[5];
                 AddThreeQuestsForStance(newRankAward, stance);
+            } else if (this.currentRank == 7) {
+                newRankAward.text = DESCRIPTIONS[7];
+                addCardsToReward(newRankAward, new Recruit());
             }
 
-            // Ranks 7 and 10+ have no reward yet (and rank 2/5/8 has none with no stance).
+            // Ranks 10+ have no reward yet (and rank 2/5/8 has none with no stance).
             if (!newRankAward.cards.isEmpty()) {
-                AbstractDungeon.getCurrRoom().rewards.add(0, newRankAward);
+                AbstractDungeon.getCurrRoom().rewards.add(rewardIndex++, newRankAward);
             }
+            AbstractDungeon.getCurrRoom().rewards.add(rewardIndex++, defaultAward);
             updateTips();
         }
     }
@@ -144,7 +158,7 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
         }
     }
 
-    private void updateTips() {
+    void updateTips() {
         this.description = getUpdatedDescription();
         this.tips.clear();
         this.tips.add(new PowerTip(this.name, this.description));
@@ -154,7 +168,7 @@ public class IronHelmRelic extends CustomRelic implements CustomSavable<Integer>
     // Description
     @Override
     public String getUpdatedDescription() {
-        return DESCRIPTIONS[0] + this.currentRank + ".";
+        return DESCRIPTIONS[0] + getXPPerRank() + DESCRIPTIONS[6] + this.currentRank + ".";
     }
 
     public AbstractRelic makeCopy() { // always override this method to return a new instance of your relic

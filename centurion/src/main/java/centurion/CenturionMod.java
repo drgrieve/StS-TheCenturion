@@ -5,6 +5,7 @@ import basemod.ModLabeledToggleButton;
 import basemod.ModPanel;
 import basemod.interfaces.*;
 import centurion.cards.attack.*;
+import centurion.cards.companion.*;
 import centurion.cards.power.*;
 import centurion.cards.quest.*;
 import centurion.cards.skill.*;
@@ -23,6 +24,7 @@ import com.megacrit.cardcrawl.dungeons.TheCity;
 import com.megacrit.cardcrawl.helpers.CardHelper;
 import com.megacrit.cardcrawl.helpers.FontHelper;
 import com.megacrit.cardcrawl.localization.*;
+import com.megacrit.cardcrawl.relics.AbstractRelic;
 import com.megacrit.cardcrawl.unlock.UnlockTracker;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -377,6 +379,11 @@ public class CenturionMod implements
         logger.info("Adding relics");
         
         // This adds a character specific relic. Only when you play with the mentioned color, will you get this relic.
+        for (AbstractRelic r : new AbstractRelic[]{new ColosseumRelic(), new PhaleraeRelic(), new BattleStandardRelic(),
+                new IronGauntletRelic(), new BronzePauldronRelic(), new IronGreavesRelic()}) {
+            BaseMod.addRelicToCustomPool(r, Centurion.Enums.COLOR_GRAY);
+            UnlockTracker.markRelicAsSeen(r.relicId);
+        }
         BaseMod.addRelicToCustomPool(new DexterityUpRelic(-1), Centurion.Enums.COLOR_GRAY);
         BaseMod.addRelicToCustomPool(new IronHelmRelic(), Centurion.Enums.COLOR_GRAY);
         BaseMod.addRelicToCustomPool(new StrengthUpRelic(-1), Centurion.Enums.COLOR_GRAY);
@@ -423,6 +430,13 @@ public class CenturionMod implements
         BaseMod.addCard(new BloodDrive());
         BaseMod.addCard(new Draw1000());
         BaseMod.addCard(new PunchBag());
+        BaseMod.addCard(new UltimateShield());
+
+        //Companions
+        BaseMod.addCard(new Recruit());
+        BaseMod.addCard(new RecruitMystic());
+        BaseMod.addCard(new RecruitWizard());
+        BaseMod.addCard(new RecruitChosen());
 
         //Stance cards
         BaseMod.addCard(new TwoHandedStance());
