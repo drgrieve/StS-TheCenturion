@@ -90,7 +90,6 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 - [ ] Defensive Whirlwind — both missing
 - [ ] Punch Bag — both missing
 - [ ] Razor Gain — both missing
-- [ ] Thorns Up — `ThornsUp.png` missing (small exists)
 - [ ] Whirling Blade — both missing
 - [ ] Warding Rune, Razor Thorns, Testudo — borrow base game icons (`loadRegion` in each power class)
 - [ ] Warhammer — `Warhammer.png` / `WarhammerSmall.png` are a simple drawn hammer placeholder
@@ -98,7 +97,6 @@ Each power needs `powers/<Name>.png` (96×96) and `powers/<Name>Small.png` (36×
 ### Character and UI
 
 - [ ] Campfire poses — `char/centurion/shoulder.png`, `shoulder2.png` (template character)
-- [ ] Corpse — `char/centurion/corpse.png` (template character)
 - [ ] Energy orb — `char/centurion/orb/layer*.png`, `vfx.png` (template grey orb)
 - [ ] Card backgrounds — `512/bg_{attack,skill,power}_default_gray.png` and `1024/` versions (template grey)
 - [ ] Card energy orbs — `512/card_default_gray_orb.png`, `512/card_small_orb.png`, `1024/card_default_gray_orb.png`

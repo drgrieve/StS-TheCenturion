@@ -29,8 +29,8 @@ public class Anticipate extends AbstractDynamicCard {
     public Anticipate() {
         super(ID, IMG, COST, TYPE, COLOR, RARITY, TARGET);
 
-        this.BLOCK = 3;
-        this.UPGRADE_PLUS_BLOCK = 2;
+        this.BLOCK = 5;
+        this.UPGRADE_PLUS_BLOCK = 3;
         this.setSecondaryValues();
     }
 
@@ -59,8 +59,6 @@ public class Anticipate extends AbstractDynamicCard {
 
     @Override
     public void applyPowers() {
-        this.baseBlock = BLOCK;
-        if (this.upgraded) this.baseBlock += UPGRADE_PLUS_BLOCK;
         super.applyPowers();
         if (hasBlockNextTurn()) {
             this.baseMagicNumber = this.block * 2;

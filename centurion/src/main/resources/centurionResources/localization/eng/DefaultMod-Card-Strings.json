@@ -93,8 +93,7 @@
   },
   "centurion:Enhancement": {
     "NAME": "Enhancement",
-    "DESCRIPTION": "At the start of your turn, Enhance a card in your hand at random.",
-    "UPGRADE_DESCRIPTION": "At the start of your turn, Enhance a card in your hand."
+    "DESCRIPTION": "At the start of your turn, centurion:Enhance !M! random cards in your hand."
   },
   "centurion:EnhancingShield": {
     "NAME": "Enhancing Shield",

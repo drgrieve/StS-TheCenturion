@@ -11,8 +11,8 @@ public class EnhancementRandomPower extends AbstractDefaultPower {
 
     public static final String POWER_ID = centurion.CenturionMod.makeID(EnhancementRandomPower.class.getSimpleName());
 
-    public EnhancementRandomPower(AbstractCreature owner) {
-        this.initializePower(POWER_ID, PowerType.BUFF, owner, 1);
+    public EnhancementRandomPower(AbstractCreature owner, int amount) {
+        this.initializePower(POWER_ID, PowerType.BUFF, owner, amount);
         this.updateDescription();
         loadImages();
     }

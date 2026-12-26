@@ -76,14 +76,6 @@
                         ""
                 ]
         },
-        "centurion:EnhancementPower": {
-                "NAME": "Enhancement",
-                "DESCRIPTIONS": [
-                        "At the start of your turn, #yEnhance #b1 card in your hand",
-                        "At the start of your turn, #yEnhance #b",
-                        " cards in your hand"
-                ]
-        },
         "centurion:EnhancementRandomPower": {
                 "NAME": "Enhancement?",
                 "DESCRIPTIONS": [
